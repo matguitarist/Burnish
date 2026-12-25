@@ -243,7 +243,7 @@ Acceptance:
 - [live] 20 pictures (faces, fanart, box art, old photos) through both, with time and memory, in docs/research/restore-models.md.
 - [manual] The owner picks from unlabeled pairs.
 - [live] The winner runs from Swift (MLX) with results matching its reference, in 512 to 1024 px tiles, under 8 GB of memory.
-Status: todo
+Status: in_progress (all three measured, see docs/research/restore-models.md; waiting for the owner's blind picks, then the Swift version)
 
 ### S-020 Restore a damaged picture
 As the user, I choose Restore and lost detail comes back in hair, skin and texture.
