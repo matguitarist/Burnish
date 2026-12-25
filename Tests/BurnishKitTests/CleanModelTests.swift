@@ -3,11 +3,11 @@ import Foundation
 import Testing
 @testable import BurnishKit
 
-/// The real model. tools/convert_model.py compares it with the original weights when it is made.
+/// The real models. tools/convert_model.py compares each with its original weights when it is made.
 /// On the processor alone it rounds differently and flat colors get a fine grain, so both are tried: CI's Macs have no Neural Engine.
-@Test(arguments: [false, true])
-func theCleanModelLeavesNoSeam(processorOnly: Bool) async throws {
-    let package = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../Models/Clean.mlpackage").standardizedFileURL
+@Test(arguments: CleanModel.allCases, [false, true])
+func cleanLeavesNoSeam(_ model: CleanModel, processorOnly: Bool) async throws {
+    let package = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../Models/\(model.resource).mlpackage").standardizedFileURL
     let compiled = try await MLModel.compileModel(at: package)
     defer { try? FileManager.default.removeItem(at: compiled) }
     let improver = Improver(network: try await CleanNetwork(compiled: compiled, units: processorOnly ? .cpuOnly : .cpuAndNeuralEngine))

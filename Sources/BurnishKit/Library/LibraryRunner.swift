@@ -16,12 +16,12 @@ public struct LibraryRunner: Sendable {
     }
 
     let info: RunInfo
-    let improver: @Sendable (ImproveMethod) async throws -> Improver
+    let improver: @Sendable (ImproveMethod, PictureKind) async throws -> Improver
     let freeSpace: @Sendable (URL) -> Int64
 
-    /// `improver` gives what a method needs; the model is loaded the first time one asks for it.
+    /// `improver` gives what a method needs for a kind of picture; a model is loaded the first time one asks for it.
     public init(info: RunInfo, freeSpace: @escaping @Sendable (URL) -> Int64 = LibraryRunner.freeSpace,
-                improver: @escaping @Sendable (ImproveMethod) async throws -> Improver) {
+                improver: @escaping @Sendable (ImproveMethod, PictureKind) async throws -> Improver) {
         self.info = info
         self.freeSpace = freeSpace
         self.improver = improver
@@ -67,9 +67,11 @@ public struct LibraryRunner: Sendable {
         guard !Self.moves(data) else { return .skipped(.cannotWrite, originalFingerprint: fingerprint) }
         do {
             let picture = try autoreleasepool { try PictureReader.read(data) }
-            let method = item.method == .auto ? await KindDetector.kind(of: picture).method : item.method
+            // Keep Pixels is the same for every kind.
+            let kind = item.method == .keepPixels ? .pixelArt : await KindDetector.kind(of: picture)
+            let method = item.method == .auto ? kind.method : item.method
             if method == .keepPixels, item.size == .same { return .skipped(.alreadySharp, originalFingerprint: fingerprint) }
-            let improved = try await improver(method).improve(picture.bitmap, method: method, size: item.size)
+            let improved = try await improver(method, kind).improve(picture.bitmap, method: method, size: item.size)
             try Task.checkCancellation()
             let encoded = try autoreleasepool {
                 guard let image = improved.cgImage(space: picture.origin.space) else { throw ImproveError.cannotWrite }

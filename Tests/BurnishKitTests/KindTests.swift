@@ -31,8 +31,28 @@ private func gameScreen() -> Bitmap {
     #expect(await KindDetector.kind(of: try loaded(PixelScaler.enlarge(gameScreen(), by: 3))) == .pixelArt)
 }
 
+@Test func cleanHasAModelForPhotosAndOneForDrawings() {
+    #expect(CleanModel(for: .photo) == .photos && CleanModel(for: .artwork) == .drawings && CleanModel(for: .pixelArt) == .drawings)
+    // The model made for every picture, when nobody looked at it yet.
+    #expect(CleanModel(for: nil) == .photos)
+}
+
 @Test func smoothedLogosAreArtwork() async throws {
     #expect(await KindDetector.kind(of: try loaded(disc(side: 300))) == .artwork)
+}
+
+/// An old photo has at most 256 grays, as few colors as pixel art; a game drawn in gray has far fewer.
+@Test func grayPhotosAreNotPixelArt() async throws {
+    var photo = Bitmap(width: 400, height: 300), game = gameScreen()
+    for y in 0..<300 {
+        for x in 0..<400 {
+            let light = UInt8(128 + 90 * sin(Double(x) / 31) * cos(Double(y) / 23) + Double((x * 7 + y * 13) % 11))
+            photo[x, y] = (light, light, light, 255)
+        }
+    }
+    for y in 0..<game.height { for x in 0..<game.width { let light = game[x, y].0 / 64 * 80; game[x, y] = (light, light, light, 255) } }
+    #expect(await KindDetector.kind(of: try loaded(photo)) != .pixelArt)
+    #expect(await KindDetector.kind(of: try loaded(game)) == .pixelArt)
 }
 
 @Test func plainPicturesAreNotPixelArt() async throws {

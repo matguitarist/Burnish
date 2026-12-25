@@ -47,7 +47,7 @@ private final class Sandbox {
 
 /// Improves without the model.
 private func runner(_ info: RunInfo, freeSpace: @escaping @Sendable (URL) -> Int64 = { _ in .max }) -> LibraryRunner {
-    LibraryRunner(info: info, freeSpace: freeSpace) { _ in Improver(network: PlainNetwork(smooth: true)) }
+    LibraryRunner(info: info, freeSpace: freeSpace) { _, _ in Improver(network: PlainNetwork(smooth: true)) }
 }
 
 private let plain = LibraryRule(method: .clean, size: .double)
@@ -114,6 +114,25 @@ private let plain = LibraryRule(method: .clean, size: .double)
     let expected = items.reduce(0) { $0 + Double($1.squares) * 0.1 + $1.megapixels * 0.02 }
     #expect(abs(rates.seconds(for: items) - expected) < expected * 0.02)
     #expect(RunRates([]) == nil)
+}
+
+@Test func aRunAsksForTheModelOfEachKind() async throws {
+    let box = try Sandbox(), space = CGColorSpace(name: CGColorSpace.sRGB)!
+    let signed = PictureDetails(properties: [kCGImagePropertyTIFFDictionary: [kCGImagePropertyTIFFModel: "Camera"]])
+    for (name, bitmap, details) in [("logo", disc(side: 120), PictureDetails(properties: [:])), ("photo", gradient(width: 120, height: 90), signed)] {
+        let file = box.root.appending(path: "nes/fanart/\(name).png")
+        try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let origin = PictureOrigin(space: space, type: .png, orientation: 1, details: details)
+        try PictureWriter.encode(#require(bitmap.cgImage(space: space)), like: origin, as: .png, quality: 0.9).write(to: file)
+    }
+    let items = LibraryPlan(try await LibraryScanner.scan(box.root)) { _ in plain }.items
+    let asked = OSAllocatedUnfairLock(initialState: [PictureKind]())
+    let ending = await LibraryRunner(info: box.info(), freeSpace: { _ in .max }) { _, kind in
+        asked.withLock { $0.append(kind) }
+        return Improver(network: PlainNetwork(smooth: true))
+    }.run(items, waiting: Array(items.indices), started: { _ in }, done: { _ in })
+    // Clean chosen by hand still looks at the picture.
+    #expect(ending == .finished && items.map(\.picture.path) == ["nes/fanart/logo.png", "nes/fanart/photo.png"] && asked.withLock { $0 } == [.artwork, .photo])
 }
 
 @Test func aRunLeavesTheLibraryAloneAndResumes() async throws {
@@ -296,7 +315,7 @@ func aLongRunStaysFastAndSmall() async throws {
     let folder = RunFolder(box.url.appending(path: "record")), info = box.info()
     try folder.create(info, items: items)
     let most = OSAllocatedUnfairLock(initialState: 0)
-    let ending = await LibraryRunner(info: info) { _ in Improver(network: network) }
+    let ending = await LibraryRunner(info: info) { _, _ in Improver(network: network) }
         .run(items, waiting: Array(items.indices), started: { _ in }, done: { entry in
             try folder.append(entry)
             let used = memoryUsed()

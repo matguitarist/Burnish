@@ -2,16 +2,17 @@ import BurnishKit
 import CoreGraphics
 import Foundation
 
-/// Loads the Clean model once, the first time a picture needs it, and keeps it for the session.
+/// Loads each of Clean's models once, the first time a picture needs it, and keeps it for the session.
 actor Engine {
-    private var network: CleanNetwork?
+    private var networks: [CleanModel: CleanNetwork] = [:]
 
-    func improver(for method: ImproveMethod) async throws -> Improver {
+    func improver(for method: ImproveMethod, kind: PictureKind?) async throws -> Improver {
         guard method != .keepPixels else { return Improver(network: nil) }
-        if let network { return Improver(network: network) }
-        guard let url = Bundle.main.url(forResource: "Clean", withExtension: "mlmodelc") else { throw ImproveError.modelUnavailable }
+        let model = CleanModel(for: kind)
+        if let network = networks[model] { return Improver(network: network) }
+        guard let url = Bundle.main.url(forResource: model.resource, withExtension: "mlmodelc") else { throw ImproveError.modelUnavailable }
         let loaded = try await CleanNetwork(compiled: url)
-        network = loaded
+        networks[model] = loaded
         return Improver(network: loaded)
     }
 }

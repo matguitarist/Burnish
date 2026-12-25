@@ -235,6 +235,16 @@ Acceptance:
 - [unit] A replaced original is found by its content, not only its date.
 Status: done
 
+### S-031 Clean drawings with a model of their own
+As the user, I press Improve on a drawing or a photo, and each is cleaned by the model that suits it.
+Depends: S-002, S-008
+Acceptance:
+- [manual] The owner picks from unlabeled results on 20 pictures (docs/research/clean-models.md).
+- [unit] The converted model matches the original PyTorch weights within 1 level in 255 on five tiles, and leaves no seam.
+- [unit] A run asks for the model of each picture's kind, also when Clean is chosen by hand.
+- [unit] A gray photo isn't taken for pixel art.
+Status: done (photos keep Real-ESRGAN x4plus, drawings get x4plus anime 6B, 3 times faster; 2 of the 8 photos tried still count as drawings)
+
 ## M3 Restore (0.3.0)
 
 ### S-019 Choose the Restore model

@@ -3,9 +3,9 @@
 # requires-python = ">=3.11,<3.13"
 # dependencies = ["torch==2.7.0", "coremltools==9.0", "numpy<2.4"]
 # ///
-"""Converts Real-ESRGAN x4plus (BSD-3-Clause) from its original weights to Models/Clean.mlpackage.
+"""Converts Real-ESRGAN's models (BSD-3-Clause) from their original weights to Models/<name>.mlpackage.
 
-Usage: tools/convert_model.py [work folder]
+Usage: tools/convert_model.py <Clean or CleanDrawings> [work folder]
 Writes the Core ML package, then compares it with PyTorch on five tiles: at most 1 level in 255 apart
 on average, printed as CONVERT PASS or FAIL.
 """
@@ -18,8 +18,12 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
-SHA256 = "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1"
+BASE = "https://github.com/xinntao/Real-ESRGAN/releases/download/"
+# Weights, their SHA-256, how many blocks, and what the model is for.
+MODELS = {
+    "Clean": ("v0.1.0/RealESRGAN_x4plus.pth", "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1", 23, "x4plus, for photos"),
+    "CleanDrawings": ("v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth", "f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da", 6, "x4plus anime 6B, for drawings"),
+}
 TILE = 256
 
 
@@ -65,15 +69,19 @@ class RRDBNet(nn.Module):
 
 def main():
     repo = Path(__file__).resolve().parent.parent
-    work = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/burnish-convert")
+    if len(sys.argv) < 2 or sys.argv[1] not in MODELS:
+        sys.exit(__doc__)
+    name = sys.argv[1]
+    source, sha256, blocks, use = MODELS[name]
+    work = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("/tmp/burnish-convert")
     work.mkdir(parents=True, exist_ok=True)
-    weights = work / "RealESRGAN_x4plus.pth"
+    weights = work / Path(source).name
     if not weights.exists():
-        subprocess.run(["curl", "-fsSL", "-o", str(weights), URL], check=True)
+        subprocess.run(["curl", "-fsSL", "-o", str(weights), BASE + source], check=True)
     digest = hashlib.sha256(weights.read_bytes()).hexdigest()
-    if digest != SHA256:
+    if digest != sha256:
         sys.exit(f"the weights don't match: {digest}")
-    net = RRDBNet().eval()
+    net = RRDBNet(blocks).eval()
     net.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True)["params_ema"], strict=True)
 
     example = torch.rand(1, 3, TILE, TILE)
@@ -86,8 +94,8 @@ def main():
         outputs=[ct.TensorType("output", dtype=np.float16)])
     model.author = "Xintao Wang et al. (Real-ESRGAN), converted for Burnish"
     model.license = "BSD-3-Clause"
-    model.short_description = "Real-ESRGAN x4plus: 256 px tiles in, 1024 px out, RGB from 0 to 1."
-    out = repo / "Models" / "Clean.mlpackage"
+    model.short_description = f"Real-ESRGAN {use}: 256 px tiles in, 1024 px out, RGB from 0 to 1."
+    out = repo / "Models" / f"{name}.mlpackage"
     model.save(str(out))
 
     rng = np.random.default_rng(7)

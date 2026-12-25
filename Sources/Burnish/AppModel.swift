@@ -185,7 +185,8 @@ final class AppModel {
         picture.state = .improving(nil)
         let start = Date.now
         do {
-            let improver = try await engine.improver(for: method)
+            if picture.kind == nil { picture.kind = await PictureWork.kind(of: picture.source) }
+            let improver = try await engine.improver(for: method, kind: picture.kind)
             try Task.checkCancellation()
             let (steps, step) = AsyncStream.makeStream(of: Double.self, bufferingPolicy: .bufferingNewest(1))
             let watcher = Task { for await value in steps { if case .improving = picture.state { picture.state = .improving(value) } } }

@@ -8,12 +8,12 @@ public protocol TileNetwork: Sendable {
     func enlarge(_ planes: [Float]) throws -> [Float]
 }
 
-/// Real-ESRGAN x4plus through Core ML, on the Neural Engine when it is free.
+/// One of Clean's models through Core ML, on the Neural Engine when it is free.
 public final class CleanNetwork: TileNetwork {
     /// Core ML asks that a model be used from one thread at a time.
     private let model: OSAllocatedUnfairLock<MLModel>
 
-    /// `compiled` is the Clean.mlmodelc folder in the app.
+    /// `compiled` is one of the .mlmodelc folders in the app.
     public init(compiled: URL, units: MLComputeUnits = .cpuAndNeuralEngine) async throws {
         let configuration = MLModelConfiguration()
         configuration.computeUnits = units

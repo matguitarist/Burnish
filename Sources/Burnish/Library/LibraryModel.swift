@@ -240,7 +240,7 @@ final class LibraryModel {
             let samples = RunRates.samples(of: items)
             let aside = FileManager.default.temporaryDirectory.appending(path: "Burnish-\(UUID().uuidString)", directoryHint: .isDirectory)
             defer { try? FileManager.default.removeItem(at: aside) }
-            let runner = LibraryRunner(info: RunInfo(root: scan.root, output: aside, quality: 0.9, skipped: [:])) { [engine] in try await engine.improver(for: $0) }
+            let runner = LibraryRunner(info: RunInfo(root: scan.root, output: aside, quality: 0.9, skipped: [:])) { [engine] in try await engine.improver(for: $0, kind: $1) }
             // The first picture also pays for loading the model.
             if let first = samples.last { _ = try? await runner.improve(first) }
             var measured: [(item: RunItem, seconds: Double, bytes: Int64)] = []

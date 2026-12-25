@@ -100,7 +100,7 @@ final class LibraryRun: Identifiable {
         apply(entry)
     }
 
-    private func runner() -> LibraryRunner { LibraryRunner(info: info) { [engine] in try await engine.improver(for: $0) } }
+    private func runner() -> LibraryRunner { LibraryRunner(info: info) { [engine] in try await engine.improver(for: $0, kind: $1) } }
 
     // MARK: Improving
 

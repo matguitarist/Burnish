@@ -31,11 +31,15 @@ public enum KindDetector {
         /// The side of the squares the picture is made of; 1 when there are none.
         var grid = 1
         var hasClearPixels = false
+        /// Black, white and the grays between.
+        var isGray = false
 
         /// Game consoles draw with a palette of up to 256 colors; other pictures have thousands. A logo saved with a
         /// palette is given away by its clear background and smoothed edges.
         func isPixelArt(width: Int, height: Int) -> Bool {
             guard visible > 0, edges > 0 else { return false }
+            // A gray photo has at most 256 shades too; consoles that draw in gray have 4 to 16.
+            if isGray, colors > 32 { return false }
             if grid > 1 { return colors <= 4096 }
             return colors <= 256 && max(width, height) <= 1024 && (!hasClearPixels || smoothed < 0.3)
         }
@@ -71,6 +75,7 @@ public enum KindDetector {
                 }
             }
             colors = seen.count
+            isGray = seen.allSatisfy { $0 >> 16 == $0 & 0xFF && $0 >> 8 & 0xFF == $0 & 0xFF }
             // A few clear dots, as in some screenshots, don't make a clear background.
             let clear = stride(from: 3, to: bitmap.rgba.count, by: 4).reduce(0) { $0 + (bitmap.rgba[$1] < 255 ? 1 : 0) }
             hasClearPixels = clear * 20 > width * height

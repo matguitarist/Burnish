@@ -25,7 +25,7 @@ Mac only, Apple silicon, macOS 26: Swift 6, SwiftUI, SwiftPM at the root (`new-m
 One sidebar window: Pictures, Library, Activity. Local data, works offline once a model is on disk, no accounts, nothing uploaded. Developer ID, notarized, Sparkle, no sandbox.
 
 ## Engines
-- **Clean**: Real-ESRGAN x4plus through Core ML on the Neural Engine (BSD-3-Clause), converted again from the original weights and shipped in the app.
+- **Clean**: Real-ESRGAN x4plus for photos and x4plus anime 6B for drawings, through Core ML on the Neural Engine (BSD-3-Clause), converted again from the original weights and shipped in the app.
 - **Keep Pixels**: whole-number enlargement, no model.
 - **Restore**: SeedVR2 3B (Apache 2.0) or Kandinsky ImageSR 2.0 (MIT) through MLX Swift; S-019 decides. Downloaded on first use.
 - **Video**: VideoToolbox's temporal noise filter, part of macOS.

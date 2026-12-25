@@ -78,21 +78,20 @@ done
 mkdir -p "$app/Contents/Resources/en.lproj"
 # Release notes: What's New shows release-notes/<version>.md the first time a new version opens.
 [[ -d "$here/release-notes" ]] && cp -R "$here/release-notes" "$app/Contents/Resources/"
-# The Clean model: Models/Clean.mlpackage -> Resources/Clean.mlmodelc, compiled again when it changed.
-model="$here/Models/Clean.mlpackage"
-if [[ -d "$model" ]]; then
-  compiled="$scratch/models/Clean.mlmodelc"
-  if [[ ! -d "$compiled" || -n "$(find "$model" -newer "$compiled" | head -1)" ]]; then
+# Clean's models: Models/*.mlpackage -> Resources/*.mlmodelc, each compiled again when it changed.
+for model in Clean CleanDrawings; do
+  package="$here/Models/$model.mlpackage"
+  [[ -d "$package" ]] || { echo "build failed: no Models/$model.mlpackage; run tools/convert_model.py $model"; exit 1; }
+  compiled="$scratch/models/$model.mlmodelc"
+  if [[ ! -d "$compiled" || -n "$(find "$package" -newer "$compiled" | head -1)" ]]; then
     rm -rf "$compiled"; mkdir -p "$scratch/models"
     # Copied first: the compiler fails when the package and its output are on two disks.
-    rm -rf "$scratch/models/Clean.mlpackage"; cp -R "$model" "$scratch/models/"
-    xcrun coremlcompiler compile "$scratch/models/Clean.mlpackage" "$scratch/models" >"$work/model.log" 2>&1 || { cat "$work/model.log"; exit 1; }
+    rm -rf "$scratch/models/$model.mlpackage"; cp -R "$package" "$scratch/models/"
+    xcrun coremlcompiler compile "$scratch/models/$model.mlpackage" "$scratch/models" >"$work/model.log" 2>&1 || { cat "$work/model.log"; exit 1; }
     touch "$compiled"
   fi
   cp -R "$compiled" "$app/Contents/Resources/"
-else
-  echo "warning: no Models/Clean.mlpackage; run tools/convert_model.py"
-fi
+done
 # Sparkle, for automatic updates.
 framework="$scratch/$config/Sparkle.framework"
 if [[ -d "$framework" ]]; then
