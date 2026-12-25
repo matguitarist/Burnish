@@ -39,7 +39,8 @@ fi
 compile() {
   local result=0
   swift build -c $config --package-path "$here" --scratch-path "$scratch" >"$work/build.log" 2>&1 || result=$?
-  grep -E "error|warning|Build complete" "$work/build.log" | grep -v "^\[" || true
+  # MLX's own graphics code warns about its C++ version.
+  grep -E "error|warning|Build complete" "$work/build.log" | grep -vE "^\[|/checkouts/.* warning:" || true
   return $result
 }
 bin="$scratch/$config/$name"

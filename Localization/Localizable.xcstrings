@@ -86,7 +86,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ sur %@"
+            "value": "%1$@ sur %2$@"
           }
         }
       }
@@ -447,6 +447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Burnish"
+          }
+        }
+      }
+    },
+    "Burnish can’t delete the files of Restore. Try again after a restart.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne peut pas supprimer les fichiers de Restaurer. Réessayez après un redémarrage."
           }
         }
       }
@@ -891,6 +901,26 @@
         }
       }
     },
+    "Download": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger"
+          }
+        }
+      }
+    },
+    "Downloading…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement…"
+          }
+        }
+      }
+    },
     "Drop pictures here, paste one, or open a file. Burnish cleans them up and makes them larger.": {
       "localizations": {
         "fr": {
@@ -1141,6 +1171,16 @@
         }
       }
     },
+    "Included": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclus"
+          }
+        }
+      }
+    },
     "Inspector": {
       "localizations": {
         "fr": {
@@ -1271,6 +1311,16 @@
         }
       }
     },
+    "License: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence : %@"
+          }
+        }
+      }
+    },
     "Log": {
       "localizations": {
         "fr": {
@@ -1371,6 +1421,16 @@
         }
       }
     },
+    "Models": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèles"
+          }
+        }
+      }
+    },
     "Move to Trash": {
       "localizations": {
         "fr": {
@@ -1467,6 +1527,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien à améliorer"
+          }
+        }
+      }
+    },
+    "On this Mac: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur ce Mac : %@"
           }
         }
       }
@@ -1831,6 +1901,16 @@
         }
       }
     },
+    "Redraws lost detail in hair, skin and texture. Takes up to a few minutes, and may invent some of it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redessine les détails perdus des cheveux, de la peau et des textures. Prend jusqu’à quelques minutes et peut en inventer une partie."
+          }
+        }
+      }
+    },
     "Reject": {
       "localizations": {
         "fr": {
@@ -1861,6 +1941,26 @@
         }
       }
     },
+    "Remove": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Remove Restore?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer Restaurer ?"
+          }
+        }
+      }
+    },
     "Remove from List": {
       "localizations": {
         "fr": {
@@ -1881,12 +1981,72 @@
         }
       }
     },
+    "Remove…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer…"
+          }
+        }
+      }
+    },
     "Restart Now": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Redémarrer maintenant"
+          }
+        }
+      }
+    },
+    "Restore": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        }
+      }
+    },
+    "Restore needs a Mac with 16 GB of memory.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer nécessite un Mac avec 16 Go de mémoire."
+          }
+        }
+      }
+    },
+    "Restore needs a download first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer nécessite d’abord un téléchargement."
+          }
+        }
+      }
+    },
+    "Restored: some detail is redrawn": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurée : certains détails sont redessinés"
+          }
+        }
+      }
+    },
+    "Restoring… %lld%%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restauration… %lld %%"
           }
         }
       }
@@ -2181,6 +2341,16 @@
         }
       }
     },
+    "Stop": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        }
+      }
+    },
     "Switch between the whole picture and its real size": {
       "localizations": {
         "fr": {
@@ -2237,6 +2407,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il reste moins de 5 Go sur le disque. Libérez de l’espace, puis reprenez."
+          }
+        }
+      }
+    },
+    "The download stopped. Try again later.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement s’est arrêté. Réessayez plus tard."
+          }
+        }
+      }
+    },
+    "The download stopped: this Mac isn’t connected to the internet. The other methods work without it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement s’est arrêté : ce Mac n’est pas connecté à internet. Les autres méthodes fonctionnent sans connexion."
+          }
+        }
+      }
+    },
+    "The download was damaged. Try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le téléchargement est endommagé. Réessayez."
+          }
+        }
+      }
+    },
+    "The files of Restore are missing or damaged. Remove them in Settings, then download them again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers de Restaurer sont absents ou endommagés. Supprimez-les dans les réglages, puis téléchargez-les de nouveau."
           }
         }
       }
@@ -2331,6 +2541,26 @@
         }
       }
     },
+    "There isn’t enough free space on the disk. Restore needs %@ more.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a pas assez d’espace libre sur le disque. Restaurer a encore besoin de %@."
+          }
+        }
+      }
+    },
+    "This frees %@. You can download it again at any time.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cela libère %@. Vous pourrez le télécharger de nouveau à tout moment."
+          }
+        }
+      }
+    },
     "This picture is too large for Burnish.": {
       "localizations": {
         "fr": {
@@ -2357,6 +2587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Écrans titres"
+          }
+        }
+      }
+    },
+    "To download: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À télécharger : %@"
           }
         }
       }
@@ -2421,6 +2661,26 @@
         }
       }
     },
+    "Web Page": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page web"
+          }
+        }
+      }
+    },
+    "What is downloaded is kept": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui est téléchargé est conservé"
+          }
+        }
+      }
+    },
     "With the method Burnish chooses. Nothing is saved until you ask.": {
       "localizations": {
         "fr": {
@@ -2437,6 +2697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temps de travail : %@"
+          }
+        }
+      }
+    },
+    "Works on this Mac, without the internet once downloaded.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonctionne sur ce Mac, sans internet une fois téléchargé."
           }
         }
       }

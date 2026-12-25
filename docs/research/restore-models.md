@@ -58,7 +58,7 @@ The owner sees each picture before, then the results of the three models and of 
 
 ## In Swift [V]
 
-`Restore/` runs the 4B with mlx-swift 0.33.1 (MLX 0.32.5, the version of the trial). Same 20 pictures, 1024 px squares, 8-bit weights, compared with mflux's results:
+`Sources/BurnishRestore` runs the 4B with mlx-swift 0.33.1 (MLX 0.32.5, the version of the trial). Same 20 pictures, 1024 px squares, 8-bit weights, compared with mflux's results:
 
 | | Swift | mflux |
 | --- | --- | --- |
@@ -82,4 +82,22 @@ mflux refuses any square but 1024 px. Without that check, the 4B works at other 
 | 736 × 832 | 24 s | 18 s (one of 896) |
 | 2048 × 1152 | 144 s, six squares | 65 s, two of 1152 |
 
-Memory goes from 6.5 to 6.9 GB at most. Four pictures looked at closely: other fine detail (29 to 35 dB between the two), no loss seen, no seam. Rectangles instead of squares would cut more: that and a check on all 20 pictures belong to S-020, whose goal is 60 s.
+Four pictures looked at closely: other fine detail (29 to 35 dB between the two), no loss seen, no seam.
+
+## In the app: rectangles cut to fit (S-020) [V]
+
+A picture is cut in as few parts as possible, each up to 1152 px a side, sharing about 128 px with the next. The autoencoder's 512 px pieces share 64 px instead of a quarter. Same 20 pictures:
+
+| Result | 1024 px squares | Rectangles |
+| --- | --- | --- |
+| 512 × 768 | 25 s | 8 s |
+| 1280 × 720 | | 21 s |
+| 1920 × 1080 | | 47 s |
+| 2048 × 1152 | 152 s | 54 to 57 s |
+| Memory held by MLX | 6.4 GB | 6.4 to 6.7 GB |
+
+- The whole program peaks at 7.7 GB on 2048 × 1152, and the app at 7.5 GB in its self-test (a 1280 px result or smaller).
+- Colors move by 1.56% at worst. The app brings back what goes past 1%.
+- Eight pictures compared side by side with the squares the owner picked from: other fine detail (24 to 41 dB over the 20), no loss seen, no seam.
+
+Measure again with `restore-files <model folder> <output folder> 2 picture.png` (name, width, height, seconds, GB): `swift build -c release --product restore-files`. MLX needs Apple's Metal Toolchain to build (`xcodebuild -downloadComponent MetalToolchain`).

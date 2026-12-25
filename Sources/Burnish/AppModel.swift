@@ -15,6 +15,7 @@ final class AppModel {
     var showsInspector = true
     var activityTab: ActivityPage.Tab = .runs
     let library: LibraryModel
+    let restore: RestoreSetup
 
     // MARK: Pictures
 
@@ -59,13 +60,15 @@ final class AppModel {
     private let defaults: UserDefaults
     private let engine: Engine
     private var runner: Task<Void, Never>?
+    private var resting: Task<Void, Never>?
     /// Results wait here; emptied at launch, in case the last run crashed.
     private let results: URL
 
-    init(log: LogStore, defaults: UserDefaults, results: URL, folder: URL, libraryResults: URL) {
-        let engine = Engine()
+    init(log: LogStore, defaults: UserDefaults, results: URL, folder: URL, libraryResults: URL, restoreFolder: URL) {
+        let engine = Engine(restoreFolder: restoreFolder)
         self.engine = engine
         library = LibraryModel(store: folder, resultsFolder: libraryResults, engine: engine, log: log)
+        restore = RestoreSetup(folder: restoreFolder, log: log)
         self.log = log
         self.defaults = defaults
         self.results = results
@@ -76,7 +79,7 @@ final class AppModel {
         quality = defaults.object(forKey: Key.quality) as? Double ?? 0.9
         improvesOnOpen = defaults.bool(forKey: Key.improvesOnOpen)
         try? FileManager.default.removeItem(at: results)
-        AppUpdater.shared.isBusy = { [weak self] in self.map { $0.isWorking || $0.library.isWorking || !$0.unsaved.isEmpty } ?? false }
+        AppUpdater.shared.isBusy = { [weak self] in self.map { $0.isWorking || $0.library.isWorking || $0.restore.isDownloading || !$0.unsaved.isEmpty } ?? false }
     }
 
     // MARK: Opening
@@ -94,7 +97,7 @@ final class AppModel {
             return true
         }
         let added = new.compactMap { item in
-            item.size.map { OpenPicture(source: item.source, name: item.name, size: $0, defaultSize: defaultSize) }
+            item.size.map { OpenPicture(source: item.source, name: item.name, size: $0, defaultSize: defaultSize, restore: restore) }
         }
         let unreadable = new.filter { $0.size == nil }.map { item in
             if case .file(let url) = item.source { url.lastPathComponent } else { item.name }
@@ -172,8 +175,14 @@ final class AppModel {
         guard let picture = pictures.first(where: { if case .waiting = $0.state { true } else { false } }) else {
             runner = nil
             AppUpdater.shared.notifyIdle()
+            // Restore keeps 5 GB: they go back when nothing else comes.
+            resting = Task { [engine] in
+                try? await Task.sleep(for: .seconds(60))
+                if !Task.isCancelled { await engine.rest() }
+            }
             return
         }
+        resting?.cancel()
         runner = Task {
             await run(picture)
             runNext()
@@ -208,6 +217,14 @@ final class AppModel {
         }
     }
 
+    /// Deletes Restore's files, after its memory is given back.
+    func removeRestore() {
+        Task {
+            await engine.rest()
+            restore.remove()
+        }
+    }
+
     /// Stops one picture; those that wait go on.
     func cancel(_ picture: OpenPicture) {
         if case .improving = picture.state { runner?.cancel() } else if case .waiting = picture.state { picture.state = .ready }
@@ -221,6 +238,7 @@ final class AppModel {
     static func message(for error: any Error) -> String {
         switch error as? ImproveError {
         case .unreadable: String(localized: "Burnish can’t read this picture any more. It may have been moved or changed.")
+        case .restoreUnavailable: String(localized: "The files of Restore are missing or damaged. Remove them in Settings, then download them again.")
         case .modelUnavailable: String(localized: "The part of Burnish that cleans pictures is missing. Install Burnish again.")
         default: String(localized: "Burnish couldn’t improve this picture. Close other apps, or choose a smaller size.")
         }

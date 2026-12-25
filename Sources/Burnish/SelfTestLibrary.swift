@@ -48,7 +48,7 @@ extension SelfTest {
         await run.wait()
         let done = run.counts.improved
         check("a run pauses", run.activity == .idle && run.ending == .paused && run.counts.waiting == 17 - done, "\(run.counts)")
-        let reopened = LibraryModel(store: Store.folder, resultsFolder: Store.libraryResults, engine: Engine(), log: model.log)
+        let reopened = LibraryModel(store: Store.folder, resultsFolder: Store.libraryResults, engine: Engine(restoreFolder: Store.restoreModel), log: model.log)
         await reopened.restore()
         check("a run is there again after a restart, with nothing lost", reopened.activeRun?.counts == run.counts && reopened.root?.path == root.path)
         guard let again = reopened.activeRun else { return }
@@ -96,7 +96,7 @@ extension SelfTest {
         check("a second run on the same library has nothing to do",
               reopened.forecast.plan.items.isEmpty && reopened.forecast.plan.skipped[.unchanged] == 17, "\(reopened.forecast.plan.skipped)")
 
-        let later = LibraryModel(store: Store.folder, resultsFolder: Store.libraryResults, engine: Engine(), log: model.log)
+        let later = LibraryModel(store: Store.folder, resultsFolder: Store.libraryResults, engine: Engine(restoreFolder: Store.restoreModel), log: model.log)
         await later.restore()
         guard let old = later.runs.last else { check("runs stay in Activity", false); return }
         old.putBack()

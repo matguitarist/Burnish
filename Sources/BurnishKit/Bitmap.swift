@@ -91,5 +91,7 @@ public enum ImproveError: Error, Equatable, Sendable {
     case tooLarge
     /// The Clean model is missing or refused by Core ML.
     case modelUnavailable
+    /// The Restore model isn't on the disk, or can't be read.
+    case restoreUnavailable
     case cannotWrite
 }

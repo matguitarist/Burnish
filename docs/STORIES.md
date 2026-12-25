@@ -253,18 +253,18 @@ Acceptance:
 - [live] 20 pictures (faces, fanart, box art, old photos) through both, with time and memory, in docs/research/restore-models.md.
 - [manual] The owner picks from unlabeled pairs.
 - [live] The winner runs from Swift (MLX) with results matching its reference, in 512 to 1024 px tiles, under 8 GB of memory.
-Status: done (Kandinsky ImageSR 2.0 4B, picked by the owner on 15 of 20 pictures on 2026-12-25; in Swift in Restore/, see docs/research/restore-models.md)
+Status: done (Kandinsky ImageSR 2.0 4B, picked by the owner on 15 of 20 pictures on 2026-12-25; in Swift in Sources/BurnishRestore, see docs/research/restore-models.md)
 
 ### S-020 Restore a damaged picture
 As the user, I choose Restore and lost detail comes back in hair, skin and texture.
 Screens: pictures-restore
 Depends: S-019, S-024
 Acceptance:
-- [live] A 2048×1152 result takes under 60 s on the M4, under 8 GB, with no visible tile seam (65 s measured with two squares of 1152 px, 144 s with squares of 1024).
+- [live] A 2048×1152 result takes under 60 s on the M4, under 8 GB, with no visible tile seam.
 - [unit] Overall color stays within 2% of the original's average, per channel.
 - [snap] The result is marked "Restored: some detail is redrawn".
 - [self] Real-time progress, Escape cancels; Clean stays usable while the model isn't on disk.
-Status: todo
+Status: built (54 to 57 s and 6.4 GB for 2048×1152, the whole app at 7.5 GB; worst color shift 1.6% on 20 pictures, and the app corrects what goes past 1%; cancels in 0.4 s. In the Pictures page only: Restore is too slow for a library)
 
 ### S-021 Restore faces only
 As the user, I restore the faces and keep Clean for the rest, so skin and grain stay natural.
@@ -300,7 +300,7 @@ Depends: S-009
 Acceptance:
 - [self] The size and license show before the download; it resumes after a cut and is checked by SHA-256 (DownloadKit).
 - [self] Without a network, a message says so and the other methods work.
-Status: todo
+Status: built (resuming, SHA-256 and a full disk in unit tests; the real server tried with the 166 MB file, stopped at 66 MB and resumed)
 
 ## M4 In the system (0.4.0)
 

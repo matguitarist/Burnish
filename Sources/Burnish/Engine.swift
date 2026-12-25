@@ -1,19 +1,31 @@
 import BurnishKit
+import BurnishRestore
 import CoreGraphics
 import Foundation
 
-/// Loads each of Clean's models once, the first time a picture needs it, and keeps it for the session.
+/// Loads each of Clean's models once, the first time a picture needs it, and keeps it for the session. Restore's is far
+/// larger: `rest` lets go of it.
 actor Engine {
     private var networks: [CleanModel: CleanNetwork] = [:]
+    private let restorer: Restorer
+
+    init(restoreFolder: URL) { restorer = Restorer(folder: restoreFolder) }
 
     func improver(for method: ImproveMethod, kind: PictureKind?) async throws -> Improver {
         guard method != .keepPixels else { return Improver(network: nil) }
-        let model = CleanModel(for: kind)
-        if let network = networks[model] { return Improver(network: network) }
+        let network = try await network(CleanModel(for: kind))
+        return Improver(network: network, restorer: method == .restore ? RestoreEngine(restorer: restorer) : nil)
+    }
+
+    /// Frees the 5 GB that Restore holds.
+    func rest() async { await restorer.unload() }
+
+    private func network(_ model: CleanModel) async throws -> CleanNetwork {
+        if let network = networks[model] { return network }
         guard let url = Bundle.main.url(forResource: model.resource, withExtension: "mlmodelc") else { throw ImproveError.modelUnavailable }
         let loaded = try await CleanNetwork(compiled: url)
         networks[model] = loaded
-        return Improver(network: loaded)
+        return loaded
     }
 }
 

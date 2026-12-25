@@ -9,6 +9,7 @@ import SwiftUI
 //   APP_STORE=<file> Burnish        settings and log next to <file> (in /tmp); never touches the real ones
 //   APP_SNAPSHOT=<dir> Burnish      save a PNG of every sidebar page and Settings tab in light and dark mode, then quit
 //   APP_SEED=1 Burnish              with APP_STORE: pictures drawn in code, and sample log lines (tools/snap.sh)
+//   APP_RESTORE_MODEL=<folder>      with APP_STORE: the Restore model to test with (4.4 GB, not needed)
 //   Burnish --selftest              run the self-test on a /tmp store and quit with 0 or 1 (tools/selftest.sh)
 //   APP_ACCENT=<id> Burnish         run with another accent
 //   APP_GRID=1 Burnish              draw the 8 pt grid and the layout probes over the window
@@ -24,7 +25,8 @@ struct BurnishApp: App {
         ThemeStore.configure(brand: AccentOption(id: "brand", name: "Amber",
                                                  shades: .init(light: 0xFFCF7D, base: 0xF2A633, deep: 0x8A5200), darkText: true))
         let model = AppModel(log: Store.log, defaults: Store.defaults, results: Store.results,
-                             folder: Store.folder, libraryResults: Store.libraryResults)
+                             folder: Store.folder, libraryResults: Store.libraryResults,
+                             restoreFolder: Store.restoreModel)
         _model = State(initialValue: model)
         AppDelegate.model = model
     }
@@ -133,6 +135,13 @@ enum Store {
 
     /// Where runs write their results until the person chooses another folder.
     static let libraryResults = testFolder("runs") ?? URL.picturesDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
+
+    /// The Restore model. A test uses a copy named by APP_RESTORE_MODEL, and never removes it; without one, Restore isn't there.
+    static let restoreModel: URL = {
+        guard isOverridden else { return folder.appending(path: "Restore", directoryHint: .isDirectory) }
+        if let path = ProcessInfo.processInfo.environment["APP_RESTORE_MODEL"] { return URL(filePath: path, directoryHint: .isDirectory) }
+        return folder.appending(path: "Restore", directoryHint: .isDirectory)
+    }()
 
     /// A folder next to the test store, without what the last test run left in it.
     private static func testFolder(_ name: String) -> URL? {

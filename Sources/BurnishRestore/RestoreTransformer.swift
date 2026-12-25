@@ -5,8 +5,6 @@ import MLX
 ///
 /// Written from the reference in mflux (MIT). Text and time are baked in: 26 strengths, each with its own tables.
 struct RestoreTransformer {
-    /// The model only knows squares of this side, in latent points.
-    static let side = 128
     static let strengths: [Float] = [
         0.005, 0.01, 0.015, 0.02, 0.025, 0.035, 0.05, 0.07, 0.086, 0.1, 0.118, 0.134, 0.15,
         0.17, 0.18, 0.1885, 0.207, 0.21, 0.2255, 0.244, 0.27, 0.278, 0.3, 0.312, 0.346, 0.38,
@@ -27,14 +25,20 @@ struct RestoreTransformer {
         timeTable = try weights.array("time_embed_table")
     }
 
-    /// `latent` is height x width x 16. The strength must be one of `strengths`.
-    func callAsFunction(_ latent: MLXArray, strength index: Int) -> MLXArray {
+    /// `latent` is height x width x 16, both even. `index` is a place in `strengths`. `progress` comes every few blocks,
+    /// and may throw to stop.
+    func callAsFunction(_ latent: MLXArray, strength index: Int, progress: (Double) throws -> Void) rethrows -> MLXArray {
         let rows = latent.dim(0) / 2, columns = latent.dim(1) / 2
         // Each point the model sees is a square of 2 x 2 latent points.
         let patches = latent.asType(.bfloat16).reshaped(rows, 2, columns, 2, 16).transposed(0, 2, 1, 3, 4).reshaped(1, rows * columns, 64)
         let rotation = Rotation(rows: rows, columns: columns)
         var x = embed(patches)
-        for block in blocks { x = block(x, rotation: rotation, strength: index) }
+        for (n, block) in blocks.enumerated() {
+            x = block(x, rotation: rotation, strength: index)
+            guard n % 5 == 4 else { continue }
+            eval(x)
+            try progress(Double(n + 1) / Double(blocks.count))
+        }
 
         let modulation = lastModulation(silu(timeTable[index..<index + 1])).split(parts: 2, axis: -1)
         x = (layerNorm(x) * (modulation[1] + 1) + modulation[0]).asType(.bfloat16)

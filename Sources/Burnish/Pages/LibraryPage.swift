@@ -189,7 +189,7 @@ private struct RuleRow: View {
             .toggleStyle(.checkbox)
             .frame(maxWidth: .infinity, alignment: .leading)
             Group {
-                Picker("Method", selection: library.binding(type, \.method)) { ForEach(ImproveMethod.allCases) { Text($0.title).tag($0) } }
+                Picker("Method", selection: library.binding(type, \.method)) { ForEach(ImproveMethod.forLibrary) { Text($0.title).tag($0) } }
                     .frame(width: RuleColumn.method, alignment: .trailing)
                 Picker("Size", selection: library.binding(type, \.size)) { ForEach(LibrarySize.allCases) { Text($0.title).tag($0) } }
                     .frame(width: RuleColumn.size, alignment: .trailing)

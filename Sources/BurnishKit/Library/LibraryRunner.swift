@@ -90,7 +90,7 @@ public struct LibraryRunner: Sendable {
             throw switch error {
             case .unreadable: RunFailure.unreadable
             case .cannotWrite: RunFailure.cannotWrite
-            case .modelUnavailable: RunFailure.modelUnavailable
+            case .modelUnavailable, .restoreUnavailable: RunFailure.modelUnavailable
             case .tooLarge: RunFailure.tooLarge
             }
         } catch let error as RunFailure {

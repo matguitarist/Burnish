@@ -13,6 +13,7 @@ extension SelfTest {
                 try await improving(model)
                 try await saving(model)
                 try await settings(model)
+                try await restoring(model)
                 try await library(model)
             } catch {
                 check("the self-test ran to its end", false, "\(error)")
@@ -178,6 +179,42 @@ extension SelfTest {
         let saved = await model.saveAll()
         check("a folder that can't be written is named in the banner", !saved && model.banner?.contains("Locked") == true, model.banner ?? "none")
         model.removeAll()
+    }
+
+    /// S-020 and S-024. With APP_RESTORE_MODEL, also with the real model.
+    private static func restoring(_ model: AppModel) async throws {
+        let seeds = try SeedPictures.make()
+        model.improvesOnOpen = false
+        model.defaultSize = .same
+        await model.open([seeds[0]])
+        guard let picture = model.pictures.first else { check("a picture to restore", false); return }
+        _ = await wait(upTo: .seconds(20)) { picture.kind != nil }
+        defer { model.removeAll() }
+        picture.method = .restore
+        guard model.restore.isInstalled else {
+            check("without its files, Restore says it needs a download", !picture.canImprove && picture.obstacle != nil)
+            check("Restore says what it weighs before the download", model.restore.state == .missing && model.restore.model.bytes == 4_409_314_856)
+            check("without a network, the message says so", RestoreSetup.message(for: URLError(.notConnectedToInternet)) != RestoreSetup.message(for: URLError(.badURL)))
+            picture.method = .clean
+            model.improve([picture])
+            await check("Clean works without Restore's files", within: .seconds(60), { picture.result?.method == .clean })
+            return
+        }
+        var steps: Set<Int> = []
+        model.improve([picture])
+        _ = await wait(upTo: .seconds(300)) {
+            if case .improving(let value?) = picture.state { steps.insert(Int(value * 100)) }
+            return !picture.isWorking
+        }
+        check("a picture is restored, with its progress", picture.result?.method == .restore && steps.count > 5, "\(steps.sorted()) \(picture.state)")
+        picture.result = nil
+        model.improve([picture])
+        _ = await wait(upTo: .seconds(60)) { if case .improving(let value?) = picture.state { value > 0.15 } else { false } }
+        let start = ContinuousClock.now
+        model.cancelAll()
+        await check("Cancel stops Restore within 5 seconds", within: .seconds(5), { !picture.isWorking })
+        print("TIME cancel \(start.duration(to: .now))")
+        check("a cancelled picture keeps its original", picture.result == nil)
     }
 
     /// S-009

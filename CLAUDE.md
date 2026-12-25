@@ -15,7 +15,9 @@ Shared rules for how every project is laid out and named:
 - `Sources/Burnish/` the app. `App.swift` has the window, menus, and where settings and the log live.
 - `Sources/BurnishKit/` reading, improving and writing pictures, with no SwiftUI and no on-screen text. Tests in `Tests/BurnishKitTests/`.
 - `Package.swift` a Swift package. There is no Xcode project.
-- `Restore/` the Restore model in Swift with MLX, a package of its own until S-020 connects it. Its README says how to build it.
+- `Sources/BurnishRestore/` the Restore model in Swift with MLX, the only part that knows MLX. Building it needs Apple's Metal Toolchain (`xcodebuild -downloadComponent MetalToolchain`). Its 4.4 GB of files are downloaded by the app, never in the repo.
+- `Sources/restore-files/` restores files from the command line, to measure the model.
+- `APP_RESTORE_MODEL=<model folder> tools/selftest.sh` also tests Restore with the real model.
 - `build.sh` builds, signs, and installs `~/Applications/Burnish.app`, and compiles the models in `Models/` into it.
 - `tools/convert_model.py` makes Clean's two models, `Clean` (photos) and `CleanDrawings`, from the original Real-ESRGAN weights and compares them. Choice in docs/research/clean-models.md.
 - Release: `tools/release.sh <version>` (settings in `release.conf`, version in `Info.plist.in`). Use the mac-release skill.

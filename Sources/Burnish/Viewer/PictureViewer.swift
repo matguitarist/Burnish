@@ -50,8 +50,7 @@ struct PictureViewer: View {
             HStack(spacing: Space.md) {
                 if let progress {
                     ProgressView(value: progress).frame(width: 120)
-                    Text(picture.effectiveMethod == .clean ? "Cleaning… \(Int(progress * 100))%" : "Enlarging… \(Int(progress * 100))%")
-                        .monospacedDigit()
+                    Text(title(Int(progress * 100))).monospacedDigit()
                 } else {
                     ProgressView().controlSize(.small)
                     Text("Getting ready…")
@@ -61,6 +60,14 @@ struct PictureViewer: View {
             .modifier(Pill())
         case .ready, .failed:
             EmptyView()
+        }
+    }
+
+    private func title(_ percent: Int) -> LocalizedStringKey {
+        switch picture.effectiveMethod {
+        case .restore: "Restoring… \(percent)%"
+        case .keepPixels: "Enlarging… \(percent)%"
+        case .clean, .auto: "Cleaning… \(percent)%"
         }
     }
 

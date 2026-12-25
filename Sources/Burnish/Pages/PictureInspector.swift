@@ -21,6 +21,7 @@ struct PictureInspector: View {
                         if let kind = picture.kind { Text(kind.title) } else { ProgressView().controlSize(.mini) }
                     }
                 }
+                if picture.method == .restore { RestoreSetupRow(setup: model.restore) }
             } footer: {
                 Text(picture.effectiveMethod.summary)
             }
@@ -37,6 +38,9 @@ struct PictureInspector: View {
                 }
                 LabeledContent("Original", value: pixels(1))
                 LabeledContent("Result", value: pixels(picture.size.rawValue))
+                if picture.result?.method == .restore {
+                    Label("Restored: some detail is redrawn", systemImage: "wand.and.sparkles").foregroundStyle(.secondary).font(.callout)
+                }
                 if let obstacle = picture.obstacle {
                     Label(obstacle, systemImage: "info.circle").foregroundStyle(.secondary).font(.callout)
                 }

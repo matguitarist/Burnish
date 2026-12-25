@@ -1,6 +1,7 @@
 import AppKit
 import AppTestKit
 import BurnishKit
+import DownloadKit
 import SwiftUI
 
 /// Screenshot mode for agents (tools/snap.sh):
@@ -14,7 +15,7 @@ enum Snapshot {
         Task {
             await run.start()
             await run.shoot("pictures-empty", show: { model.sidebar = .pictures }, hide: {})
-            if run.wantsAny(["pictures", "pictures-improving", "pictures-done", "compare-zoomed", "compare-same-size", "pictures-logo", "pictures-pixelart", "pictures-error"]) {
+            if run.wantsAny(["pictures", "pictures-improving", "pictures-done", "compare-zoomed", "compare-same-size", "pictures-logo", "pictures-pixelart", "pictures-error", "model-download", "pictures-restore"]) {
                 await shootPictures(run, model)
             }
             if run.wantsAny(["library-empty", "library", "library-running", "library-done", "review", "put-in-place", "activity"]) { await shootLibrary(run, model) }
@@ -56,6 +57,26 @@ enum Snapshot {
         await run.shoot("activity", show: { model.activityTab = .runs; model.sidebar = .activity }, hide: { model.sidebar = .pictures })
     }
 
+    /// Restore's download, then its result. The model isn't there: Clean's result stands for it.
+    private static func shootRestore(_ run: SnapshotRun, _ model: AppModel) async {
+        guard let picture = model.pictures.first(where: { $0.name == "Lighthouse" }), let clean = picture.result, let bitmap = try? Bitmap(clean.image) else { return }
+        let before = model.restore.state
+        model.selectedID = picture.id
+        picture.method = .restore
+        picture.result = nil
+        await run.shoot("restore-needed", show: { model.restore.state = .missing }, hide: {})
+        await run.shoot("model-download", show: { model.restore.state = .downloading(.init(received: 1_300_000_000, total: model.restore.model.bytes)) }, hide: {})
+        await run.shoot("pictures-restore", show: {
+            model.restore.state = .installed
+            picture.result = try? ImprovedPicture(bitmap, origin: clean.origin, method: .restore, size: clean.size, folder: Store.results)
+            await run.pause()
+        }, hide: {
+            model.restore.state = before
+            picture.method = .auto
+            picture.result = clean
+        })
+    }
+
     /// The Pictures page through a whole visit, on pictures drawn in code.
     private static func shootPictures(_ run: SnapshotRun, _ model: AppModel) async {
         guard let urls = try? SeedPictures.make() else { return }
@@ -79,6 +100,7 @@ enum Snapshot {
             model.viewer.setScale(4)
             model.viewer.center = CGPoint(x: 0.27, y: 0.42)
         }, hide: { model.viewer.reset() })
+        await shootRestore(run, model)
         await run.shoot("pictures-logo", show: { select("Logo") }, hide: {})
         await run.shoot("pictures-pixelart", show: { select("Game") }, hide: {})
         if let lighthouse = picture("Lighthouse") {

@@ -40,11 +40,13 @@ final class OpenPicture: Identifiable {
     var size: SizeChoice
     var state = State.ready
     var result: ImprovedPicture? { didSet { savedURL = nil } }
+    private let restore: RestoreSetup
     /// Where the current result was saved.
     var savedURL: URL?
 
-    init(source: Source, name: String, size: PictureSize, defaultSize: SizeChoice) {
+    init(source: Source, name: String, size: PictureSize, defaultSize: SizeChoice, restore: RestoreSetup) {
         self.source = source
+        self.restore = restore
         self.name = name
         width = size.width
         height = size.height
@@ -82,6 +84,7 @@ final class OpenPicture: Identifiable {
             }
             return String(localized: "The result would be \(megapixels) megapixels. Choose \(largest.title).")
         }
+        if effectiveMethod == .restore, !restore.isInstalled { return String(localized: "Restore needs a download first.") }
         if effectiveMethod == .keepPixels, size == .same {
             return String(localized: "Pixel art is already sharp. Choose 2× or 4×.")
         }
@@ -110,6 +113,7 @@ extension ImproveMethod {
         case .auto: String(localized: "Auto", comment: "Method")
         case .keepPixels: String(localized: "Keep Pixels", comment: "Method")
         case .clean: String(localized: "Clean", comment: "Method")
+        case .restore: String(localized: "Restore", comment: "Method")
         }
     }
 
@@ -118,6 +122,7 @@ extension ImproveMethod {
         case .auto: String(localized: "Burnish chooses for each picture.")
         case .keepPixels: String(localized: "Enlarges pixel art and leaves every pixel a sharp square.")
         case .clean: String(localized: "Removes noise and compression marks, and sharpens edges.")
+        case .restore: String(localized: "Redraws lost detail in hair, skin and texture. Takes up to a few minutes, and may invent some of it.")
         }
     }
 }

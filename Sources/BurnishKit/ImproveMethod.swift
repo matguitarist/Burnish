@@ -8,8 +8,13 @@ public enum ImproveMethod: String, CaseIterable, Codable, Sendable, Identifiable
     case keepPixels
     /// Removes noise and compression, sharpens edges (Real-ESRGAN).
     case clean
+    /// Redraws lost detail with a model downloaded apart (Kandinsky ImageSR 2.0). Up to a minute for a picture.
+    case restore
 
     public var id: String { rawValue }
+
+    /// What a library can get: Restore is too slow for thousands of pictures.
+    public static let forLibrary: [ImproveMethod] = [.auto, .keepPixels, .clean]
 }
 
 /// How large the result is, beside the original.

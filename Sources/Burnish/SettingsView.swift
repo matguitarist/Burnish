@@ -27,6 +27,7 @@ struct SettingsView: View {
             switch tab {
             case .general: GeneralSettings()
             case .appearance: AppearanceSettings()
+            case .models: ModelSettings()
             case .updates: UpdateSettings()
             }
         }
@@ -38,7 +39,7 @@ struct SettingsView: View {
 
 /// The Settings tabs. Snapshot mode walks through every case.
 enum SettingsTab: String, CaseIterable, Identifiable {
-    case general, appearance, updates
+    case general, appearance, models, updates
 
     var id: String { rawValue }
 
@@ -46,6 +47,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: String(localized: "General")
         case .appearance: String(localized: "Appearance")
+        case .models: String(localized: "Models")
         case .updates: String(localized: "Updates")
         }
     }
@@ -54,6 +56,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: "gearshape"
         case .appearance: "paintpalette"
+        case .models: "square.stack.3d.up"
         case .updates: "arrow.triangle.2.circlepath"
         }
     }
@@ -98,6 +101,49 @@ struct GeneralSettings: View {
                     Button("Restart Now") { AppLanguage.relaunch() }
                 }
             }
+        }
+    }
+}
+
+/// Settings > Models: what each method works with, and Restore's download.
+struct ModelSettings: View {
+    @Environment(AppModel.self) private var model
+    @State private var isAskingToRemove = false
+
+    var body: some View {
+        let restore = model.restore
+        Section("Clean") {
+            LabeledContent {
+                Text("Included")
+            } label: {
+                Text(verbatim: "Real-ESRGAN")
+                Text("License: \("BSD 3-Clause")")
+            }
+        }
+        Section {
+            LabeledContent {
+                Link("Web Page", destination: RestoreModel.page)
+            } label: {
+                Text(verbatim: RestoreModel.name)
+                Text("License: \(RestoreModel.license)")
+            }
+            if restore.isInstalled {
+                LabeledContent("On this Mac: \(restore.model.bytes.bytesText)") {
+                    Button("Remove…") { isAskingToRemove = true }.disabled(model.isWorking)
+                }
+            } else {
+                RestoreSetupRow(setup: restore, showsLicense: false)
+            }
+        } header: {
+            Text("Restore")
+        } footer: {
+            Text("Works on this Mac, without the internet once downloaded.")
+        }
+        .alert("Remove Restore?", isPresented: $isAskingToRemove) {
+            Button("Remove", role: .destructive) { model.removeRestore() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This frees \(restore.model.bytes.bytesText). You can download it again at any time.")
         }
     }
 }

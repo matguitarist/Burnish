@@ -1,5 +1,5 @@
 {
-  "originHash" : "3fc1448bdb5d331b029c929211d849496b595fafa535ec5a73330cc01ce3cd5c",
+  "originHash" : "ac9da4e9606cb11828d39d9e3af6b860b0ca244fae807edf043f983e944ca8ad",
   "pins" : [
     {
       "identity" : "appshellkit",
@@ -20,6 +20,15 @@
       }
     },
     {
+      "identity" : "downloadkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/matguitarist/DownloadKit",
+      "state" : {
+        "revision" : "34b96231e72cc32da282fd7fa937e32385e6644b",
+        "version" : "0.5.0"
+      }
+    },
+    {
       "identity" : "filekit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/matguitarist/FileKit",
@@ -35,6 +44,15 @@
       "state" : {
         "revision" : "73d1d89113b74f692e70c794cf22f497f4d432dd",
         "version" : "0.8.1"
+      }
+    },
+    {
+      "identity" : "mlx-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ml-explore/mlx-swift",
+      "state" : {
+        "revision" : "4838dd67987ffb10bfa75005cdf5f8766171d3e8",
+        "version" : "0.33.1"
       }
     },
     {
@@ -62,6 +80,15 @@
       "state" : {
         "revision" : "7653e0fd5fedeac1951de8059ca891396f8b808c",
         "version" : "2.11.1"
+      }
+    },
+    {
+      "identity" : "swift-numerics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-numerics",
+      "state" : {
+        "revision" : "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+        "version" : "1.1.1"
       }
     }
   ],

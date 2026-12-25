@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: Swift version
         run: swift --version
+      - name: Metal Toolchain, for MLX
+        run: xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
       - name: Unit tests
         run: swift test
       - name: Build the app
