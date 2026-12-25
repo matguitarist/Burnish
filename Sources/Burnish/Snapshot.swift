@@ -14,7 +14,7 @@ enum Snapshot {
         Task {
             await run.start()
             await run.shoot("pictures-empty", show: { model.sidebar = .pictures }, hide: {})
-            if run.wantsAny(["pictures", "pictures-improving", "pictures-done", "compare-zoomed", "pictures-logo", "pictures-pixelart", "pictures-error"]) {
+            if run.wantsAny(["pictures", "pictures-improving", "pictures-done", "compare-zoomed", "compare-same-size", "pictures-logo", "pictures-pixelart", "pictures-error"]) {
                 await shootPictures(run, model)
             }
             await run.shoot("activity", show: { model.sidebar = .activity }, hide: { model.sidebar = .pictures })
@@ -49,6 +49,17 @@ enum Snapshot {
         }, hide: { model.viewer.reset() })
         await run.shoot("pictures-logo", show: { select("Logo") }, hide: {})
         await run.shoot("pictures-pixelart", show: { select("Game") }, hide: {})
+        if let lighthouse = picture("Lighthouse") {
+            select("Lighthouse")
+            lighthouse.size = .same
+            model.improve([lighthouse])
+            _ = await SelfTest.wait(upTo: .seconds(60)) { !model.isWorking }
+            await run.shoot("compare-same-size", show: {
+                await run.pause()
+                model.viewer.setScale(4)
+                model.viewer.center = CGPoint(x: 0.27, y: 0.42)
+            }, hide: { model.viewer.reset() })
+        }
         model.removeAll()
     }
 }

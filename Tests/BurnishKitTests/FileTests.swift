@@ -57,6 +57,17 @@ func aCopyKeepsDateCameraOrientationAndProfile(type: UTType) throws {
     #expect(again.bitmap == picture.bitmap)
 }
 
+/// HEIC loses a little everywhere, so clear must stay clear and solid must stay solid, within 2 levels.
+@Test func aClearHEICStaysClear() throws {
+    let source = disc(side: 64)
+    var picture = try PictureReader.read(encoded(source, type: .png))
+    for _ in 0..<2 {
+        picture = try PictureReader.read(PictureWriter.encode(try #require(picture.image), like: picture.origin, as: .heic, quality: 0.9))
+    }
+    #expect(picture.bitmap[1, 1].3 <= 2 && picture.bitmap[62, 62].3 <= 2)
+    #expect(picture.bitmap[32, 32].3 >= 253)
+}
+
 @Test func aFileThatIsNoPictureIsRefused() {
     #expect(throws: ImproveError.unreadable) { try PictureReader.read(Data("not a picture".utf8)) }
 }

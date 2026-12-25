@@ -22,7 +22,7 @@ UX:
 - States: empty "No Pictures" with "Open…"; unreadable "Burnish can't read “name.psd”." in a banner
 - Words: "Pictures", "Open…" / « Images », « Ouvrir… »
 - Access: arrow keys move in the strip; Delete removes from the list, never from the disk; VoiceOver reads name and size
-Status: todo
+Status: built (scrolling 200 pictures still needs a look for dropped frames)
 
 ### S-002 Clean a picture
 As the user, I press Improve and the picture comes back clean and sharp.
@@ -39,7 +39,7 @@ UX:
 - States: "Cleaning… 40%" with Cancel; error "Burnish ran out of memory. Close other apps, or choose a smaller size."
 - Words: "Improve", "Cleaning…" / « Améliorer », « Nettoyage… »
 - Access: ⌘Return improves, Escape cancels; VoiceOver announces the end
-Status: todo
+Status: done (the model's mean difference is under 1 level on every tile; single pixels reach 33)
 
 ### S-003 Compare before and after
 As the user, I drag a divider over the picture to compare it with the original, and zoom in to see details.
@@ -55,7 +55,7 @@ UX:
 - States: no result yet, no divider
 - Words: "Before", "After" / « Avant », « Après »
 - Access: left and right arrows move the focused divider by 5%; VoiceOver value "50% after"
-Status: todo
+Status: built (pinching and dragging the divider need a try by hand)
 
 ### S-004 Choose the size
 As the user, I choose Same Size, 2× or 4×, and see the resulting size in pixels.
@@ -71,7 +71,7 @@ UX:
 - States: too large "The result would be 132 megapixels. Choose 2×."
 - Words: "Size", "Same", "2×", "4×" / « Taille », « Identique », « 2× », « 4× »
 - Access: full keyboard; VoiceOver reads the size in pixels
-Status: todo
+Status: done
 
 ### S-005 Save the result
 As the user, I save a copy beside the original or drag the result out, with its date, camera and color profile kept.
@@ -88,7 +88,7 @@ UX:
 - States: read-only folder "Burnish can't save in “Folder”. Choose another folder."
 - Words: "Save a Copy", "Save As…" / « Enregistrer une copie », « Enregistrer sous… »
 - Access: all in the File menu
-Status: todo
+Status: built (the Save As panel, dragging the result out, and the question on closing need a try by hand)
 
 ### S-006 Keep transparency
 As the user, I improve a logo with a transparent background and its edges stay clean.
@@ -97,7 +97,7 @@ Depends: S-002
 Acceptance:
 - [unit] Transparent and opaque areas keep their exact alpha; edges have no dark or light fringe on white, black and magenta.
 - [self] PNG and HEIC with transparency survive a round trip.
-Status: todo
+Status: done
 
 ### S-007 Keep pixels in pixel art
 As the user, I enlarge a game screenshot and every pixel stays a sharp square.
@@ -112,7 +112,7 @@ UX:
 - States: Same Size "Pixel art is already sharp. Choose 2× or 4×." inline
 - Words: "Method", "Keep Pixels" / « Méthode », « Garder les pixels »
 - Access: in the Picture menu with a shortcut for each method
-Status: todo
+Status: done
 
 ### S-008 Let Burnish choose the method
 As the user, I leave Method on Auto and each picture gets the method that suits it, with the reason shown.
@@ -128,7 +128,7 @@ UX:
 - States: unsure → Clean
 - Words: "Auto", "Photo", "Artwork", "Pixel Art" / « Auto », « Photo », « Illustration », « Pixel art »
 - Access: VoiceOver reads kind and method
-Status: todo
+Status: built (123 of 129 labeled pictures right, but one JPEG game screenshot of 45 goes to Clean, and the line asks for none)
 
 ### S-009 Settings, menus and updates
 As the user, I find every action in the menus, choose the default size and format in Settings, and get updates through Sparkle.
@@ -143,7 +143,7 @@ UX:
 - States: none
 - Words: "Default size", "Save copies as", "Improve pictures when they open" / « Taille par défaut », « Enregistrer les copies en », « Améliorer les images à l’ouverture »
 - Access: full keyboard
-Status: todo
+Status: built (settings proven; the menus need a look by hand)
 
 ## M2 The library (0.2.0)
 

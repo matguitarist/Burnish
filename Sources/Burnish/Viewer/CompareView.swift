@@ -128,8 +128,8 @@ final class CompareNSView: NSView, NSDraggingSource {
             handle.frame = CGRect(x: x - Self.handleSize / 2, y: visible.midY - Self.handleSize / 2, width: Self.handleSize, height: Self.handleSize)
         }
         // From 200% up, pixels show as squares.
-        beforeLayer.magnificationFilter = content.isPixelArt ? .nearest : .linear
-        afterLayer.magnificationFilter = content.isPixelArt || state.zoom >= 2 ? .nearest : .linear
+        // Both sides the same way, or the comparison would flatter one of them.
+        for layer in [beforeLayer, afterLayer] { layer.magnificationFilter = content.isPixelArt ? .nearest : .linear }
         for layer in [beforeLayer, afterLayer, clip, line, handle] { layer.contentsScale = backing }
         CATransaction.commit()
         window?.invalidateCursorRects(for: self)
