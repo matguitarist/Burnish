@@ -127,7 +127,6 @@ final class CompareNSView: NSView, NSDraggingSource {
             line.frame = CGRect(x: x - 1, y: visible.minY, width: 2, height: visible.height)
             handle.frame = CGRect(x: x - Self.handleSize / 2, y: visible.midY - Self.handleSize / 2, width: Self.handleSize, height: Self.handleSize)
         }
-        // From 200% up, pixels show as squares.
         // Both sides the same way, or the comparison would flatter one of them.
         for layer in [beforeLayer, afterLayer] { layer.magnificationFilter = content.isPixelArt ? .nearest : .linear }
         for layer in [beforeLayer, afterLayer, clip, line, handle] { layer.contentsScale = backing }

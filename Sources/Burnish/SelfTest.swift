@@ -13,6 +13,7 @@ extension SelfTest {
                 try await improving(model)
                 try await saving(model)
                 try await settings(model)
+                try await library(model)
             } catch {
                 check("the self-test ran to its end", false, "\(error)")
             }

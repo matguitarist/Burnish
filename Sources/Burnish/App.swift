@@ -23,7 +23,8 @@ struct BurnishApp: App {
     init() {
         ThemeStore.configure(brand: AccentOption(id: "brand", name: "Amber",
                                                  shades: .init(light: 0xFFCF7D, base: 0xF2A633, deep: 0x8A5200), darkText: true))
-        let model = AppModel(log: Store.log, defaults: Store.defaults, results: Store.results)
+        let model = AppModel(log: Store.log, defaults: Store.defaults, results: Store.results,
+                             folder: Store.folder, libraryResults: Store.libraryResults)
         _model = State(initialValue: model)
         AppDelegate.model = model
     }
@@ -45,7 +46,7 @@ struct BurnishApp: App {
             BurnishCommands(model: model)
             StandardCommands(app: "Burnish", repository: Self.repository,
                              updates: AppUpdates(isAvailable: AppUpdater.shared.isAvailable) { AppUpdater.shared.checkForUpdates() },
-                             log: .page { model.sidebar = .activity }, logShortcut: KeyboardShortcut("l", modifiers: [.command, .option]))
+                             log: .page { model.activityTab = .log; model.sidebar = .activity }, logShortcut: KeyboardShortcut("l", modifiers: [.command, .option]))
             PageCommands(pages: SidebarItem.allCases, title: \.title) { model.sidebar = $0 }
         }
 
@@ -126,6 +127,14 @@ enum Store {
     /// Where results wait until they are saved.
     static let results = testURL?.deletingPathExtension().appendingPathExtension("results")
         ?? URL.cachesDirectory.appending(path: "com.mathieuares.burnish/Results", directoryHint: .isDirectory)
+
+    /// The library's choices and its runs.
+    static let folder = testURL?.deletingPathExtension().appendingPathExtension("library")
+        ?? URL.applicationSupportDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
+
+    /// Where runs write their results until the person chooses another folder.
+    static let libraryResults = testURL?.deletingPathExtension().appendingPathExtension("runs")
+        ?? URL.picturesDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
 
     /// A test run starts from the default settings and never writes the real ones.
     static let defaults: UserDefaults = {

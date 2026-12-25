@@ -13,6 +13,8 @@ final class AppModel {
     var sidebar: SidebarItem? = .pictures
     var settingsTab: SettingsTab = .general
     var showsInspector = true
+    var activityTab: ActivityPage.Tab = .runs
+    let library: LibraryModel
 
     // MARK: Pictures
 
@@ -24,6 +26,14 @@ final class AppModel {
 
     var selected: OpenPicture? { pictures.first { $0.id == selectedID } }
     var isWorking: Bool { pictures.contains(where: \.isWorking) }
+    /// The before and after on screen, when there is one.
+    var shownViewer: ViewerState? {
+        switch sidebar ?? .pictures {
+        case .pictures: selected?.result == nil ? nil : viewer
+        case .library: library.review.flatMap { $0.selected == nil ? nil : $0.viewer }
+        case .activity: nil
+        }
+    }
     var unsaved: [OpenPicture] { pictures.filter(\.hasUnsavedResult) }
 
     // MARK: Settings
@@ -47,12 +57,15 @@ final class AppModel {
     let log: LogStore
     let logViewer: LogViewerModel
     private let defaults: UserDefaults
-    private let engine = Engine()
+    private let engine: Engine
     private var runner: Task<Void, Never>?
     /// Results wait here; emptied at launch, in case the last run crashed.
     private let results: URL
 
-    init(log: LogStore, defaults: UserDefaults, results: URL) {
+    init(log: LogStore, defaults: UserDefaults, results: URL, folder: URL, libraryResults: URL) {
+        let engine = Engine()
+        self.engine = engine
+        library = LibraryModel(store: folder, resultsFolder: libraryResults, engine: engine, log: log)
         self.log = log
         self.defaults = defaults
         self.results = results
@@ -63,7 +76,7 @@ final class AppModel {
         quality = defaults.object(forKey: Key.quality) as? Double ?? 0.9
         improvesOnOpen = defaults.bool(forKey: Key.improvesOnOpen)
         try? FileManager.default.removeItem(at: results)
-        AppUpdater.shared.isBusy = { [weak self] in self.map { $0.isWorking || !$0.unsaved.isEmpty } ?? false }
+        AppUpdater.shared.isBusy = { [weak self] in self.map { $0.isWorking || $0.library.isWorking || !$0.unsaved.isEmpty } ?? false }
     }
 
     // MARK: Opening

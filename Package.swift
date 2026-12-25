@@ -22,6 +22,7 @@ let package = Package(
         .executableTarget(
             name: "Burnish",
             dependencies: ["BurnishKit",
+                           .product(name: "FileKit", package: "FileKit"),
                            .product(name: "AppShellDesign", package: "AppShellKit"),
                            .product(name: "AppShellUpdates", package: "AppShellKit"),
                            .product(name: "LogKitUI", package: "LogKit"),

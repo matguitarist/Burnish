@@ -18,6 +18,29 @@ enum SeedPictures {
         ]
     }
 
+    /// A small ES-DE library: two systems, four media types, a video and a manual.
+    static func makeLibrary() throws -> URL {
+        let root = folder.appending(path: "ES-DE Media", directoryHint: .isDirectory)
+        try? FileManager.default.removeItem(at: root)
+        func add(_ image: CGImage, _ path: String, _ type: UTType, quality: Double = 0.9) throws {
+            try FileManager.default.createDirectory(at: root.appending(path: path).deletingLastPathComponent(), withIntermediateDirectories: true)
+            _ = try write(image, "ES-DE Media/" + path, type, quality: quality)
+        }
+        for (system, games) in [("nes", ["Harbor Lights", "Night Garden", "Stone Path"]), ("megadrive", ["Copper Sky", "Long Road"])] {
+            for (index, game) in games.enumerated() {
+                try add(landscape(), "\(system)/fanart/\(game)", .jpeg, quality: 0.08 + 0.12 * Double(index))
+                try add(gameScreen(), "\(system)/screenshots/\(game)", .png)
+                try add(logo(), "\(system)/logos/\(game)", .png)
+            }
+            try add(landscape(), "\(system)/system-picture", .heic)
+        }
+        for other in ["nes/videos/Harbor Lights.mp4", "nes/manuals/Harbor Lights.pdf"] {
+            try FileManager.default.createDirectory(at: root.appending(path: other).deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Data("not a picture".utf8).write(to: root.appending(path: other))
+        }
+        return root
+    }
+
     static func write(_ image: CGImage, _ name: String, _ type: UTType, quality: Double = 0.9) throws -> URL {
         let url = folder.appending(path: name).appendingPathExtension(for: type)
         guard let destination = CGImageDestinationCreateWithURL(url as CFURL, type.identifier as CFString, 1, nil) else { throw ImproveError.cannotWrite }
