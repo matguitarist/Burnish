@@ -13,6 +13,7 @@
 <key>LSMinimumSystemVersion</key><string>26.0</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.photography</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>CFBundleDocumentTypes</key><array><dict><key>CFBundleTypeName</key><string>Picture</string><key>CFBundleTypeRole</key><string>Viewer</string><key>LSHandlerRank</key><string>Alternate</string><key>LSItemContentTypes</key><array><string>public.image</string></array></dict></array>
 <key>NSPrincipalClass</key><string>NSApplication</string>
 <key>SUFeedURL</key><string>https://github.com/matguitarist/Burnish/releases/latest/download/appcast.xml</string>
 <key>SUPublicEDKey</key><string>bmWP4jJdh+10t61dJXWljVmPPLbyOK5Sko/d0rvfB3Y=</string>

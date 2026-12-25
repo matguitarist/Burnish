@@ -61,10 +61,10 @@ public struct Bitmap: Sendable, Equatable {
         guard var format = vImage_CGImageFormat(bitsPerComponent: 8, bitsPerPixel: 32, colorSpace: space,
                                                 bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue)),
               var buffer = try? vImage_Buffer(width: image.width, height: image.height, bitsPerPixel: 32)
-        else { throw PictureError.unreadable }
+        else { throw ImproveError.unreadable }
         defer { buffer.free() }
         guard vImageBuffer_InitWithCGImage(&buffer, &format, nil, image, vImage_Flags(kvImageNoAllocate)) == kvImageNoError
-        else { throw PictureError.unreadable }
+        else { throw ImproveError.unreadable }
         let width = image.width, height = image.height, row = width * 4
         var rgba = [UInt8](repeating: 0, count: row * height)
         rgba.withUnsafeMutableBytes { out in
@@ -84,7 +84,7 @@ public struct Bitmap: Sendable, Equatable {
     }
 }
 
-public enum PictureError: Error, Equatable, Sendable {
+public enum ImproveError: Error, Equatable, Sendable {
     /// Not a picture, or a damaged one.
     case unreadable
     /// The result would be too large.

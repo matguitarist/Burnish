@@ -58,7 +58,7 @@ func aCopyKeepsDateCameraOrientationAndProfile(type: UTType) throws {
 }
 
 @Test func aFileThatIsNoPictureIsRefused() {
-    #expect(throws: PictureError.unreadable) { try PictureReader.read(Data("not a picture".utf8)) }
+    #expect(throws: ImproveError.unreadable) { try PictureReader.read(Data("not a picture".utf8)) }
 }
 
 @Test func formatsFollowTheOriginal() {

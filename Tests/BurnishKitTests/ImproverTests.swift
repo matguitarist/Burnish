@@ -137,7 +137,7 @@ func transparentEdgesHaveNoFringe(size: SizeChoice) async throws {
 }
 
 @Test func aResultTooLargeIsRefused() async {
-    await #expect(throws: PictureError.tooLarge) {
+    await #expect(throws: ImproveError.tooLarge) {
         try await Improver(network: PlainNetwork()).improve(Bitmap(width: 6000, height: 100), method: .clean, size: .quadruple)
     }
 }

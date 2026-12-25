@@ -62,16 +62,16 @@ public enum PictureReader {
     }
 
     public static func read(_ url: URL) throws -> LoadedPicture {
-        guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { throw PictureError.unreadable }
+        guard let data = try? Data(contentsOf: url, options: .mappedIfSafe) else { throw ImproveError.unreadable }
         return try read(data)
     }
 
     public static func read(_ data: Data) throws -> LoadedPicture {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil), let id = CGImageSourceGetType(source),
-              let type = UTType(id as String), type.conforms(to: .image) else { throw PictureError.unreadable }
+              let type = UTType(id as String), type.conforms(to: .image) else { throw ImproveError.unreadable }
         let index = CGImageSourceGetPrimaryImageIndex(source)
         guard let image = CGImageSourceCreateImageAtIndex(source, index, [kCGImageSourceShouldCache: false] as CFDictionary)
-        else { throw PictureError.unreadable }
+        else { throw ImproveError.unreadable }
         let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [CFString: Any] ?? [:]
         let space = Bitmap.workingSpace(of: image)
         return LoadedPicture(bitmap: try Bitmap(image, space: space),

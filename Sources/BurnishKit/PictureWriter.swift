@@ -28,7 +28,7 @@ public enum PictureWriter {
     public static func encode(_ image: CGImage, like original: PictureOrigin, as type: UTType, quality: Double) throws -> Data {
         let data = NSMutableData()
         guard let destination = CGImageDestinationCreateWithData(data, type.identifier as CFString, 1, nil)
-        else { throw PictureError.cannotWrite }
+        else { throw ImproveError.cannotWrite }
         var properties = original.details.properties
         // What described the original's pixels, and Apple's notes about its HDR and depth layers, which a copy doesn't have.
         for key in [kCGImagePropertyPixelWidth, kCGImagePropertyPixelHeight, kCGImagePropertyDepth, kCGImagePropertyHasAlpha,
@@ -46,7 +46,7 @@ public enum PictureWriter {
         properties[kCGImagePropertyOrientation] = original.orientation
         properties[kCGImageDestinationLossyCompressionQuality] = quality
         CGImageDestinationAddImage(destination, image, properties as CFDictionary)
-        guard CGImageDestinationFinalize(destination) else { throw PictureError.cannotWrite }
+        guard CGImageDestinationFinalize(destination) else { throw ImproveError.cannotWrite }
         return data as Data
     }
 
@@ -69,7 +69,7 @@ public enum PictureWriter {
                 continue
             }
         }
-        throw PictureError.cannotWrite
+        throw ImproveError.cannotWrite
     }
 
     /// Writes where the person chose, replacing what a save panel already asked about.

@@ -23,7 +23,9 @@ struct BurnishApp: App {
     init() {
         ThemeStore.configure(brand: AccentOption(id: "brand", name: "Amber",
                                                  shades: .init(light: 0xFFCF7D, base: 0xF2A633, deep: 0x8A5200), darkText: true))
-        _model = State(initialValue: AppModel(log: Store.log))
+        let model = AppModel(log: Store.log, defaults: Store.defaults, results: Store.results)
+        _model = State(initialValue: model)
+        AppDelegate.model = model
     }
 
     var body: some Scene {
@@ -40,6 +42,7 @@ struct BurnishApp: App {
         .commands {
             SidebarCommands()
             ToolbarCommands()
+            BurnishCommands(model: model)
             StandardCommands(app: "Burnish", repository: Self.repository,
                              updates: AppUpdates(isAvailable: AppUpdater.shared.isAvailable) { AppUpdater.shared.checkForUpdates() },
                              log: .page { model.sidebar = .activity }, logShortcut: KeyboardShortcut("l", modifiers: [.command, .option]))
@@ -65,6 +68,48 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    static weak var model: AppModel?
+    /// Opens the main window again when the person closed it, then chose not to quit.
+    static var reopenWindow: (() -> Void)?
+
+    /// Pictures opened from the Finder, or dropped on the Dock icon.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        Task { await Self.model?.open(urls) }
+    }
+
+    /// Quitting, or closing the window, with results that aren't saved asks first.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let model = Self.model, !Store.isOverridden, !model.unsaved.isEmpty else { return .terminateNow }
+        let alert = NSAlert()
+        alert.messageText = Self.unsavedQuestion(model.unsaved.count)
+        alert.informativeText = String(localized: "Copies are saved beside the originals. If you don’t save, the results are lost.")
+        alert.addButton(withTitle: String(localized: "Save"))
+        // Escape cancels in French too: AppKit only knows the English title.
+        alert.addButton(withTitle: String(localized: "Cancel")).keyEquivalent = "\u{1b}"
+        let discard = alert.addButton(withTitle: String(localized: "Don’t Save"))
+        discard.hasDestructiveAction = true
+        discard.keyEquivalent = "d"
+        discard.keyEquivalentModifierMask = .command
+        switch alert.runModal() {
+        case .alertFirstButtonReturn:
+            Task {
+                let saved = await model.saveAll()
+                if !saved { Self.reopenWindow?() }
+                sender.reply(toApplicationShouldTerminate: saved)
+            }
+            return .terminateLater
+        case .alertSecondButtonReturn:
+            Self.reopenWindow?()
+            return .terminateCancel
+        default:
+            return .terminateNow
+        }
+    }
+
+    static func unsavedQuestion(_ count: Int) -> String {
+        count == 1 ? String(localized: "Save the result?") : String(localized: "Save \(count) results?")
+    }
 }
 
 /// Where the app keeps its settings and log. With APP_STORE set (tests, snapshots), next to that file in /tmp.
@@ -77,6 +122,10 @@ enum Store {
 
     static let log = LogStore(fileURL: testURL?.deletingPathExtension().appendingPathExtension("log")
         ?? LogStore.defaultFileURL(app: "Burnish"))
+
+    /// Where results wait until they are saved.
+    static let results = testURL?.deletingPathExtension().appendingPathExtension("results")
+        ?? URL.cachesDirectory.appending(path: "com.mathieuares.burnish/Results", directoryHint: .isDirectory)
 
     /// A test run starts from the default settings and never writes the real ones.
     static let defaults: UserDefaults = {

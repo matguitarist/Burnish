@@ -29,7 +29,7 @@ public final class ImprovedPicture: Sendable {
               let image = CGImage(width: bitmap.width, height: bitmap.height, bitsPerComponent: 8, bitsPerPixel: 32,
                                   bytesPerRow: bitmap.width * 4, space: origin.space, bitmapInfo: CGBitmapInfo(rawValue: alpha.rawValue),
                                   provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
-        else { throw PictureError.cannotWrite }
+        else { throw ImproveError.cannotWrite }
         self.image = image
     }
 

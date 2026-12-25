@@ -20,7 +20,7 @@ public final class CleanNetwork: TileNetwork {
         do {
             model = OSAllocatedUnfairLock(uncheckedState: try await MLModel.load(contentsOf: compiled, configuration: configuration))
         } catch {
-            throw PictureError.modelUnavailable
+            throw ImproveError.modelUnavailable
         }
     }
 
@@ -37,7 +37,7 @@ public final class CleanNetwork: TileNetwork {
         }
         let result = try model.withLockUnchecked { try $0.prediction(from: MLDictionaryFeatureProvider(dictionary: ["input": input])) }
         guard let output = result.featureValue(for: "output")?.multiArrayValue, output.count == 3 * large * large
-        else { throw PictureError.modelUnavailable }
+        else { throw ImproveError.modelUnavailable }
         let strides = output.strides.map(\.intValue)
         return output.withUnsafeBufferPointer(ofType: Float16.self) { source in
             [Float](unsafeUninitializedCapacity: 3 * large * large) { out, count in

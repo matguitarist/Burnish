@@ -11,9 +11,9 @@ public struct Improver: Sendable {
     @concurrent
     public func improve(_ source: Bitmap, method: ImproveMethod, size: SizeChoice,
                         progress: @escaping @Sendable (Double) -> Void = { _ in }) async throws -> Bitmap {
-        guard size.fits(width: source.width, height: source.height) else { throw PictureError.tooLarge }
+        guard size.fits(width: source.width, height: source.height) else { throw ImproveError.tooLarge }
         if method == .keepPixels { return PixelScaler.enlarge(source, by: size.rawValue) }
-        guard let network else { throw PictureError.modelUnavailable }
+        guard let network else { throw ImproveError.modelUnavailable }
         let runner = TileRunner(network: network, size: size)
         let isTransparent = source.isTransparent
         // Alpha is enlarged on its own, except at the same size, where it doesn't change.

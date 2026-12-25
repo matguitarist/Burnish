@@ -1,5 +1,6 @@
 import AppKit
 import AppShellUpdates
+import BurnishKit
 import SwiftUI
 
 /// The Settings window (Command-Comma). One tab per topic, at most about
@@ -63,6 +64,23 @@ struct GeneralSettings: View {
 
     var body: some View {
         @Bindable var model = model
+        Section("Pictures") {
+            Picker("Default size", selection: $model.defaultSize) {
+                ForEach(SizeChoice.allCases) { Text($0.title).tag($0) }
+            }
+            Toggle(isOn: $model.improvesOnOpen) {
+                Text("Improve pictures when they open")
+                Text("With the method Burnish chooses. Nothing is saved until you ask.")
+            }
+        }
+        Section("Copies") {
+            Picker("Save copies as", selection: $model.saveFormat) {
+                ForEach(SaveFormat.allCases) { Text($0.title).tag($0) }
+            }
+            QualitySlider(quality: $model.quality)
+                .disabled(model.saveFormat == .png)
+                .help("For JPEG and HEIC")
+        }
         Section("Language") {
             Picker("Language", selection: $model.language) {
                 Text("System (\(AppLanguage.systemName))").tag(AppLanguage.system)
