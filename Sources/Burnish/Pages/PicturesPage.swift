@@ -78,10 +78,8 @@ struct PicturesPage: View {
             Button { if let picture = model.selected { model.improve([picture]) } } label: {
                 Label("Improve", systemImage: "wand.and.sparkles").labelStyle(.titleAndIcon)
             }
-            .buttonStyle(.borderedProminent)
-            .foregroundStyle(model.selected?.canImprove == true ? Palette.onAccent : Color.secondary)
+            .mainAction(isEnabled: model.selected?.canImprove == true)
             .help("Improve this picture (⌘Return)")
-            .disabled(model.selected?.canImprove != true)
         }
         ToolbarSpacer(.fixed)
         ToolbarItem {

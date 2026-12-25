@@ -1,5 +1,7 @@
 import CoreGraphics
+import CoreML
 import Foundation
+import os
 import Testing
 import UniformTypeIdentifiers
 @testable import BurnishKit
@@ -278,4 +280,39 @@ func aLargeLibraryIsRead() async throws {
     let time = start.duration(to: .now)
     print("SCAN \(scan.pictures.count) pictures in \(time)")
     #expect(scan.pictures.count == count + 1 && time < .seconds(30))
+}
+
+/// A long run with the real model: `BURNISH_RUN=1000 swift test -c release`. Memory stays level, and so does the speed.
+@Test(.enabled(if: ProcessInfo.processInfo.environment["BURNISH_RUN"] != nil))
+func aLongRunStaysFastAndSmall() async throws {
+    let count = Int(ProcessInfo.processInfo.environment["BURNISH_RUN"] ?? "") ?? 1000
+    let box = try Sandbox()
+    for n in 0..<count { try box.add("nes/fanart/\(n).jpg", width: 640, height: 400, type: .jpeg, shade: UInt8(n % 256)) }
+    let package = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../Models/Clean.mlpackage").standardizedFileURL
+    let compiled = try await MLModel.compileModel(at: package)
+    defer { try? FileManager.default.removeItem(at: compiled) }
+    let network = try await CleanNetwork(compiled: compiled)
+    let items = LibraryPlan(try await LibraryScanner.scan(box.root)) { _ in LibraryRule(method: .auto, size: .double) }.items
+    let folder = RunFolder(box.url.appending(path: "record")), info = box.info()
+    try folder.create(info, items: items)
+    let most = OSAllocatedUnfairLock(initialState: 0)
+    let ending = await LibraryRunner(info: info) { _ in Improver(network: network) }
+        .run(items, waiting: Array(items.indices), started: { _ in }, done: { entry in
+            try folder.append(entry)
+            let used = memoryUsed()
+            most.withLock { $0 = max($0, used) }
+        })
+    let seconds = try #require(try folder.load()).states.compactMap { $0.result?.seconds }
+    let first = seconds.prefix(100).reduce(0, +), last = seconds.suffix(100).reduce(0, +)
+    print("RUN \(seconds.count) pictures, first 100 in \(first) s, last 100 in \(last) s, at most \(most.withLock { $0 } / 1_000_000) MB")
+    #expect(ending == .finished && seconds.count == count && last < first * 1.2 && most.withLock { $0 } < 2_000_000_000)
+}
+
+private func memoryUsed() -> Int {
+    var info = task_vm_info_data_t()
+    var size = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+    let result = withUnsafeMutablePointer(to: &info) { pointer in
+        pointer.withMemoryRebound(to: integer_t.self, capacity: Int(size)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &size) }
+    }
+    return result == KERN_SUCCESS ? Int(info.phys_footprint) : 0
 }

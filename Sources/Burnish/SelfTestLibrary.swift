@@ -82,6 +82,15 @@ extension SelfTest {
         check("the kept results are in place, the rejected one isn't", again.counts.placed == 16 && changed == 16 && after.keys == before.keys, "\(changed)")
         check("dates stay the same", before.allSatisfy { after[$0.key]?.dropFirst(64) == $0.value.dropFirst(64) })
         check("the originals are in the backup", try contents(again.info.originals).allSatisfy { before[$0.key] == $0.value })
+        let one = review.order[1]
+        again.putBack(one)
+        await again.wait()
+        let path = again.items[one].picture.path, now = try contents(root)[path]
+        check("one original can be put back by itself", again.counts.placed == 15 && again.states[one].isRejected && now == before[path])
+        again.setRejected(one, false)
+        again.placeAll()
+        await again.wait()
+        check("and its result can go in place again", again.counts.placed == 16)
         reopened.finish(again)
         await reopened.settle()
         check("a second run on the same library has nothing to do",
@@ -89,7 +98,7 @@ extension SelfTest {
 
         let later = LibraryModel(store: Store.folder, resultsFolder: Store.libraryResults, engine: Engine(), log: model.log)
         await later.restore()
-        guard let old = later.runs.first else { check("runs stay in Activity", false); return }
+        guard let old = later.runs.last else { check("runs stay in Activity", false); return }
         old.putBack()
         await old.wait()
         check("the originals come back identical after a restart", try contents(root) == before, old.message ?? "")
@@ -99,6 +108,19 @@ extension SelfTest {
         later.readAgain()
         await later.settle()
         check("pictures whose original came back are new again", later.forecast.plan.items.count == 16, "\(later.forecast.plan.items.count)")
+
+        // A picture that breaks after the folder was read, then is repaired.
+        let logo = root.appending(path: "nes/logos/Stone Path.png"), good = try Data(contentsOf: logo)
+        try Data("broken".utf8).write(to: logo)
+        if let second = later.start(quality: 0.9) {
+            await second.wait()
+            let failed = second.states.firstIndex { if case .failed = $0.status { true } else { false } }
+            check("a broken picture doesn't stop a run", second.isFinished && second.counts.failed == 1 && second.counts.improved == 15, "\(second.counts)")
+            try good.write(to: logo)
+            if let failed { second.retry(failed) }
+            _ = await wait(upTo: .seconds(60)) { second.redoing.isEmpty }
+            check("a failed picture can be tried again", second.counts.failed == 0 && second.counts.improved == 16, "\(second.counts)")
+        }
         check("the log has the run", model.log.entries.contains { $0.message.hasPrefix("Put 16 pictures in place") })
     }
 }

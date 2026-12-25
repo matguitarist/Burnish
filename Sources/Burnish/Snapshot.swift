@@ -17,11 +17,43 @@ enum Snapshot {
             if run.wantsAny(["pictures", "pictures-improving", "pictures-done", "compare-zoomed", "compare-same-size", "pictures-logo", "pictures-pixelart", "pictures-error"]) {
                 await shootPictures(run, model)
             }
-            await run.shoot("activity", show: { model.sidebar = .activity }, hide: { model.sidebar = .pictures })
+            if run.wantsAny(["library-empty", "library", "library-running", "library-done", "review", "put-in-place", "activity"]) { await shootLibrary(run, model) }
+            await run.shoot("log", show: { model.activityTab = .log; model.sidebar = .activity }, hide: { model.sidebar = .pictures })
             await run.shootSettings(tabs: SettingsTab.allCases.map(\.rawValue), open: { openSettings() },
                                     select: { tab in if let tab = SettingsTab(rawValue: tab) { model.settingsTab = tab } })
             run.finish()
         }
+    }
+
+    /// The Library page from the empty page to a review, then the run in Activity.
+    private static func shootLibrary(_ run: SnapshotRun, _ model: AppModel) async {
+        let library = model.library
+        await run.shoot("library-empty", show: { model.sidebar = .library }, hide: {})
+        guard let root = try? SeedPictures.makeLibrary() else { return }
+        model.sidebar = .library
+        library.open(root)
+        await library.settle()
+        await run.shoot("library", show: {}, hide: {})
+        // One picture breaks after the folder was read.
+        try? Data("broken".utf8).write(to: root.appending(path: "nes/logos/Stone Path.png"))
+        guard let first = library.start(quality: 0.9) else { return }
+        _ = await SelfTest.wait(upTo: .seconds(60)) { first.counts.improved >= 3 }
+        first.pause()
+        await first.wait()
+        await run.shoot("library-running", show: { library.resume(first); await run.pause() }, hide: {})
+        await first.wait()
+        await run.shoot("library-done", show: {}, hide: {})
+        await run.shoot("review", show: {
+            library.openReview(first)
+            if let index = library.review?.selected { first.setRejected(index, true) }
+            library.review?.select(offset: 1)
+            await run.pause()
+        }, hide: {})
+        await run.shoot("put-in-place", show: { library.review?.isAskingToPlace = true; await run.pause() }, hide: { library.review?.isAskingToPlace = false })
+        library.closeReview()
+        first.placeAll()
+        await first.wait()
+        await run.shoot("activity", show: { model.activityTab = .runs; model.sidebar = .activity }, hide: { model.sidebar = .pictures })
     }
 
     /// The Pictures page through a whole visit, on pictures drawn in code.

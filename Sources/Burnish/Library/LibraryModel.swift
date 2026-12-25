@@ -336,6 +336,7 @@ final class Review {
 
     let run: LibraryRun
     let viewer = ViewerState()
+    var isAskingToPlace = false
     var filter: Filter { didSet { if filter != oldValue { refresh(); selected = order.first } } }
     /// The pictures shown, those that changed most first.
     private(set) var order: [Int] = []
@@ -379,7 +380,7 @@ final class Review {
 
     /// Rejects the picture, or keeps it again, and goes to the next one.
     func toggleRejected() {
-        guard let selected else { return }
+        guard let selected, !run.isMoving, !run.states[selected].isPlaced else { return }
         let reject = !run.states[selected].isRejected
         run.setRejected(selected, reject)
         if reject { select(offset: 1) }

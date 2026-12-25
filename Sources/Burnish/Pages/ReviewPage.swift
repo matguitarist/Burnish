@@ -6,7 +6,6 @@ import SwiftUI
 struct ReviewPage: View {
     @Environment(AppModel.self) private var model
     @Bindable var review: Review
-    @State private var isAskingToPlace = false
     private var run: LibraryRun { review.run }
 
     var body: some View {
@@ -36,7 +35,7 @@ struct ReviewPage: View {
         .navigationTitle(run.name)
         .navigationSubtitle(subtitle)
         .toolbar { toolbar }
-        .alert(question, isPresented: $isAskingToPlace) {
+        .alert(question, isPresented: $review.isAskingToPlace) {
             Button("Put in Place") { run.placeAll() }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -101,13 +100,11 @@ struct ReviewPage: View {
         }
         ToolbarSpacer(.fixed)
         ToolbarItem {
-            Button { isAskingToPlace = true } label: {
+            Button { review.isAskingToPlace = true } label: {
                 Label("Put in Place…", systemImage: "tray.and.arrow.down").labelStyle(.titleAndIcon)
             }
-            .buttonStyle(.borderedProminent)
-            .foregroundStyle(canPlace ? Palette.onAccent : Color.secondary)
+            .mainAction(isEnabled: canPlace)
             .help("Put the kept results in the library, and save the originals")
-            .disabled(!canPlace)
         }
     }
 
@@ -171,7 +168,14 @@ private struct ReviewViewer: View {
         } else if state.isRejected {
             Label("Rejected", systemImage: "xmark").modifier(Pill())
         } else if state.isPlaced {
-            Label("In place", systemImage: "tray.and.arrow.down").modifier(Pill())
+            HStack(spacing: Space.md) {
+                Label("In place", systemImage: "tray.and.arrow.down")
+                if state.hasBackup {
+                    Button("Put Original Back") { run.putBack(index) }.buttonStyle(.borderless).disabled(run.isWorking)
+                        .help("Put this original back in the library, and reject the result")
+                }
+            }
+            .modifier(Pill())
         }
     }
 }

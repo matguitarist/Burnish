@@ -15,9 +15,11 @@ struct RunPage: View {
                 Text(title).font(.title2.weight(.semibold))
                 Text(details).foregroundStyle(.secondary).monospacedDigit().multilineTextAlignment(.center)
             }
-            ProgressView(value: Double(done), total: Double(max(run.items.count, 1)))
-                .frame(maxWidth: 480)
-                .accessibilityLabel("Pictures done")
+            if !run.isFinished {
+                ProgressView(value: Double(done), total: Double(run.items.count))
+                    .frame(maxWidth: 480)
+                    .accessibilityLabel("Pictures done")
+            }
             RunCounts(run: run)
             if let message = run.message {
                 BannerView(text: message) { run.message = nil }.frame(maxWidth: 480)
@@ -79,7 +81,7 @@ struct RunPage: View {
                     ? String(localized: "Look at the results, then put them in your library. Nothing in it has changed yet.") : progress
             }
             guard let left = run.secondsLeft else { return progress }
-            return progress + " · " + String(localized: "\(Wording.about(left)) left")
+            return progress + " · " + Wording.left(left)
         }
     }
 
@@ -91,9 +93,7 @@ struct RunPage: View {
                 Button("Resume") { model.library.resume(run) }.disabled(run.isWorking)
             }
             Button("Review Results") { model.library.openReview(run) }
-                .disabled(run.counts.improved + run.counts.failed == 0)
-                .buttonStyle(.borderedProminent)
-                .foregroundStyle(run.counts.improved + run.counts.failed == 0 ? Color.secondary : Palette.onAccent)
+                .mainAction(isEnabled: run.counts.improved + run.counts.failed > 0)
             Button("Done") { model.library.finish(run) }
                 .help("Go back to the library. The run stays in Activity.")
                 .disabled(run.isWorking)

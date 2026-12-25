@@ -1,12 +1,192 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ already improved": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "déjà améliorées : %@"
+          }
+        }
+      }
+    },
+    "%@ already sharp": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "déjà nettes : %@"
+          }
+        }
+      }
+    },
+    "%@ failed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échecs : %@"
+          }
+        }
+      }
+    },
+    "%@ in formats Burnish can’t write": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "formats que Burnish ne peut pas écrire : %@"
+          }
+        }
+      }
+    },
+    "%@ in place": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En place : %@"
+          }
+        }
+      }
+    },
+    "%@ kept": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardées : %@"
+          }
+        }
+      }
+    },
+    "%@ left": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "temps restant : %@"
+          }
+        }
+      }
+    },
+    "%@ left alone": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissées telles quelles : %@"
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sur %@"
+          }
+        }
+      }
+    },
+    "%@ pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ images"
+          }
+        }
+      }
+    },
+    "%@ rejected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejetées : %@"
+          }
+        }
+      }
+    },
+    "%@ to do": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À faire : %@"
+          }
+        }
+      }
+    },
+    "%@ too large": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trop grandes : %@"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
     "%@, %lld by %lld pixels": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%@, %lld sur %lld pixels"
+          }
+        }
+      }
+    },
+    "%@, up to %@ on the disk": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, jusqu’à %@ sur le disque"
+          }
+        }
+      }
+    },
+    "%lld files": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers"
+          }
+        }
+      }
+    },
+    "%lld improved, %lld failed. Look at the results before you put them in place.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Améliorées : %lld. Échecs : %lld. Regardez les résultats avant de les mettre en place."
+          }
+        }
+      }
+    },
+    "%lld pictures were left as they were. The first: %@ Activity has the whole list.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld images ont été laissées telles quelles. La première : %@ Activité contient la liste complète."
           }
         }
       }
@@ -21,6 +201,26 @@
         }
       }
     },
+    "1 picture": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 image"
+          }
+        }
+      }
+    },
+    "2D Boxes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boîtes 2D"
+          }
+        }
+      }
+    },
     "2×": {
       "localizations": {
         "fr": {
@@ -31,12 +231,42 @@
         }
       }
     },
+    "2× if small": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2× si petite"
+          }
+        }
+      }
+    },
+    "3D Boxes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boîtes 3D"
+          }
+        }
+      }
+    },
     "4×": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "4×"
+          }
+        }
+      }
+    },
+    "About %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Environ %@"
           }
         }
       }
@@ -67,6 +297,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Après"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous"
+          }
+        }
+      }
+    },
+    "All %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes : %@"
+          }
+        }
+      }
+    },
+    "All Pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les images"
           }
         }
       }
@@ -121,6 +381,36 @@
         }
       }
     },
+    "Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        }
+      }
+    },
+    "Back Covers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos de boîte"
+          }
+        }
+      }
+    },
+    "Back to the run": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir à la passe"
+          }
+        }
+      }
+    },
     "Before": {
       "localizations": {
         "fr": {
@@ -141,12 +431,42 @@
         }
       }
     },
+    "Bezels": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cadres d’écran"
+          }
+        }
+      }
+    },
     "Burnish": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Burnish"
+          }
+        }
+      }
+    },
+    "Burnish can’t delete this backup. Delete it in the Finder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne peut pas supprimer cette sauvegarde. Supprimez-la dans le Finder."
+          }
+        }
+      }
+    },
+    "Burnish can’t reach the library or the results folder. Connect the disk, then resume.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne trouve plus la bibliothèque ou le dossier des résultats. Branchez le disque, puis reprenez."
           }
         }
       }
@@ -181,6 +501,16 @@
         }
       }
     },
+    "Burnish can’t read “%@”. Check that its disk is connected.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne peut pas lire « %@ ». Vérifiez que son disque est branché."
+          }
+        }
+      }
+    },
     "Burnish can’t save in “%@”. Choose another folder with Save As.": {
       "localizations": {
         "fr": {
@@ -197,6 +527,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Burnish ne peut pas enregistrer dans « %@ ». Choisissez un autre dossier."
+          }
+        }
+      }
+    },
+    "Burnish can’t write in “%@”. Choose another folder for the results.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne peut pas écrire dans « %@ ». Choisissez un autre dossier pour les résultats."
+          }
+        }
+      }
+    },
+    "Burnish can’t write what you decided. Check that the disk isn’t full.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne peut pas noter votre choix. Vérifiez que le disque n’est pas plein."
+          }
+        }
+      }
+    },
+    "Burnish can’t write “%@”. Check the disk and its permissions.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish ne peut pas écrire « %@ ». Vérifiez le disque et ses autorisations."
           }
         }
       }
@@ -221,6 +581,16 @@
         }
       }
     },
+    "Burnish couldn’t improve “%@”.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burnish n’a pas pu améliorer « %@ »."
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "fr": {
@@ -241,6 +611,16 @@
         }
       }
     },
+    "Change…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier…"
+          }
+        }
+      }
+    },
     "Check Now": {
       "localizations": {
         "fr": {
@@ -257,6 +637,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher les mises à jour automatiquement"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir un dossier…"
+          }
+        }
+      }
+    },
+    "Choose a folder of pictures, or the media folder of ES-DE.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un dossier d’images ou le dossier des médias d’ES-DE."
+          }
+        }
+      }
+    },
+    "Choose a folder of pictures, or the media folder of ES-DE. Burnish shows what it can improve before it changes anything.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un dossier d’images ou le dossier des médias d’ES-DE. Burnish montre ce qu’il peut améliorer avant de changer quoi que ce soit."
+          }
+        }
+      }
+    },
+    "Choose a folder outside the library, or the results would be read as new pictures.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez un dossier hors de la bibliothèque, sinon les résultats seraient pris pour de nouvelles images."
           }
         }
       }
@@ -331,6 +761,26 @@
         }
       }
     },
+    "Covers": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaquettes"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personnalisé"
+          }
+        }
+      }
+    },
     "Cut": {
       "localizations": {
         "fr": {
@@ -347,6 +797,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taille par défaut"
+          }
+        }
+      }
+    },
+    "Delete Backup…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer la sauvegarde…"
+          }
+        }
+      }
+    },
+    "Delete the Saved Originals?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer les originaux sauvegardés ?"
+          }
+        }
+      }
+    },
+    "Discs and Cartridges": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disques et cartouches"
+          }
+        }
+      }
+    },
+    "Do Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refaire"
+          }
+        }
+      }
+    },
+    "Do Again with the Other Method": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refaire avec l’autre méthode"
+          }
+        }
+      }
+    },
+    "Do this picture again with another method or size (R)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refaire cette image avec une autre méthode ou une autre taille (R)"
+          }
+        }
+      }
+    },
+    "Doing it again…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On recommence…"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
           }
         }
       }
@@ -391,12 +921,72 @@
         }
       }
     },
+    "Everything is already improved": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout est déjà amélioré"
+          }
+        }
+      }
+    },
     "Failed": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Échec"
+          }
+        }
+      }
+    },
+    "Failed %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échecs : %@"
+          }
+        }
+      }
+    },
+    "Failed pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images en échec"
+          }
+        }
+      }
+    },
+    "Fanart": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fanarts"
+          }
+        }
+      }
+    },
+    "Finished": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminée"
+          }
+        }
+      }
+    },
+    "Folder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier"
           }
         }
       }
@@ -421,6 +1011,16 @@
         }
       }
     },
+    "Formats": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formats"
+          }
+        }
+      }
+    },
     "General": {
       "localizations": {
         "fr": {
@@ -437,6 +1037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Préparation…"
+          }
+        }
+      }
+    },
+    "Go back to the library. The run stays in Activity.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir à la bibliothèque. La passe reste dans Activité."
           }
         }
       }
@@ -481,6 +1091,16 @@
         }
       }
     },
+    "Improve these pictures into the results folder (⌘Return)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Améliorer ces images dans le dossier des résultats (⌘Retour)"
+          }
+        }
+      }
+    },
     "Improve this picture (⌘Return)": {
       "localizations": {
         "fr": {
@@ -511,6 +1131,16 @@
         }
       }
     },
+    "In place": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En place"
+          }
+        }
+      }
+    },
     "Inspector": {
       "localizations": {
         "fr": {
@@ -531,12 +1161,52 @@
         }
       }
     },
+    "Keep": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder"
+          }
+        }
+      }
+    },
     "Keep Pixels": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Garder les pixels"
+          }
+        }
+      }
+    },
+    "Keep this result after all (X)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder ce résultat finalement (X)"
+          }
+        }
+      }
+    },
+    "Kept": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardée"
+          }
+        }
+      }
+    },
+    "Kept %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardées : %@"
           }
         }
       }
@@ -561,6 +1231,86 @@
         }
       }
     },
+    "Leave the original in the library (X)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisser l’original dans la bibliothèque (X)"
+          }
+        }
+      }
+    },
+    "Leaves out what an earlier run already improved.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisse de côté ce qu’une passe précédente a déjà amélioré."
+          }
+        }
+      }
+    },
+    "Less than a minute": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins d’une minute"
+          }
+        }
+      }
+    },
+    "Library": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bibliothèque"
+          }
+        }
+      }
+    },
+    "Log": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        }
+      }
+    },
+    "Logos": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logos"
+          }
+        }
+      }
+    },
+    "Longest side": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grand côté"
+          }
+        }
+      }
+    },
+    "Look at the results, then put them in your library. Nothing in it has changed yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regardez les résultats, puis mettez-les dans votre bibliothèque. Rien n’y a encore changé."
+          }
+        }
+      }
+    },
     "Looks once a day for a new version on GitHub.": {
       "localizations": {
         "fr": {
@@ -581,6 +1331,26 @@
         }
       }
     },
+    "Marquees": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquees"
+          }
+        }
+      }
+    },
+    "Media Types": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Types de médias"
+          }
+        }
+      }
+    },
     "Method": {
       "localizations": {
         "fr": {
@@ -591,12 +1361,122 @@
         }
       }
     },
+    "Miximages": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miximages"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille"
+          }
+        }
+      }
+    },
+    "No Library": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune bibliothèque"
+          }
+        }
+      }
+    },
     "No Pictures": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aucune image"
+          }
+        }
+      }
+    },
+    "No Results": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résultat"
+          }
+        }
+      }
+    },
+    "No Runs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune passe"
+          }
+        }
+      }
+    },
+    "No limit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans limite"
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        }
+      }
+    },
+    "Nothing Failed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun échec"
+          }
+        }
+      }
+    },
+    "Nothing Rejected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de rejeté"
+          }
+        }
+      }
+    },
+    "Nothing to improve": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à améliorer"
+          }
+        }
+      }
+    },
+    "Only new or changed pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement les images nouvelles ou modifiées"
           }
         }
       }
@@ -661,6 +1541,36 @@
         }
       }
     },
+    "Pause": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause"
+          }
+        }
+      }
+    },
+    "Pausing…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise en pause…"
+          }
+        }
+      }
+    },
     "Photo": {
       "localizations": {
         "fr": {
@@ -691,6 +1601,26 @@
         }
       }
     },
+    "Pictures done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images terminées"
+          }
+        }
+      }
+    },
+    "Pictures with a longer side than this are left as they are": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les images dont le grand côté dépasse cette taille sont laissées telles quelles"
+          }
+        }
+      }
+    },
     "Pixel Art": {
       "localizations": {
         "fr": {
@@ -711,12 +1641,222 @@
         }
       }
     },
+    "Put %@ Originals Back?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre %@ originaux ?"
+          }
+        }
+      }
+    },
+    "Put %@ Pictures in Place?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre %@ images en place ?"
+          }
+        }
+      }
+    },
+    "Put 1 Original Back?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre 1 original ?"
+          }
+        }
+      }
+    },
+    "Put 1 Picture in Place?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre 1 image en place ?"
+          }
+        }
+      }
+    },
+    "Put Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre"
+          }
+        }
+      }
+    },
+    "Put Original Back": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre l’original"
+          }
+        }
+      }
+    },
+    "Put Originals Back…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre les originaux…"
+          }
+        }
+      }
+    },
+    "Put in Place": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre en place"
+          }
+        }
+      }
+    },
+    "Put in Place…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre en place…"
+          }
+        }
+      }
+    },
+    "Put the kept results in the library, and save the originals": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre les résultats gardés dans la bibliothèque et sauvegarder les originaux"
+          }
+        }
+      }
+    },
+    "Put this original back in the library, and reject the result": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remettre cet original dans la bibliothèque et rejeter le résultat"
+          }
+        }
+      }
+    },
+    "Putting back: %@ of %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remise des originaux : %@ sur %@"
+          }
+        }
+      }
+    },
+    "Putting in place: %@ of %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise en place : %@ sur %@"
+          }
+        }
+      }
+    },
+    "Putting originals back…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remise des originaux…"
+          }
+        }
+      }
+    },
+    "Putting pictures in place…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mise en place des images…"
+          }
+        }
+      }
+    },
     "Quality": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Qualité"
+          }
+        }
+      }
+    },
+    "Read Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relire"
+          }
+        }
+      }
+    },
+    "Read the folder again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relire le dossier"
+          }
+        }
+      }
+    },
+    "Reading the folder…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du dossier…"
+          }
+        }
+      }
+    },
+    "Reject": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejeter"
+          }
+        }
+      }
+    },
+    "Rejected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejetée"
+          }
+        }
+      }
+    },
+    "Rejected %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejetées : %@"
           }
         }
       }
@@ -757,6 +1897,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Résultat"
+          }
+        }
+      }
+    },
+    "Results": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résultats"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre"
+          }
+        }
+      }
+    },
+    "Review": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examiner"
+          }
+        }
+      }
+    },
+    "Review Results": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examiner les résultats"
+          }
+        }
+      }
+    },
+    "Runs": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passes"
           }
         }
       }
@@ -871,12 +2061,32 @@
         }
       }
     },
+    "Screenshots": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Captures d’écran"
+          }
+        }
+      }
+    },
     "Select All": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Tout sélectionner"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher"
           }
         }
       }
@@ -911,12 +2121,62 @@
         }
       }
     },
+    "Show the results and the saved originals in the Finder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les résultats et les originaux sauvegardés dans le Finder"
+          }
+        }
+      }
+    },
+    "Show the results in the Finder": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les résultats dans le Finder"
+          }
+        }
+      }
+    },
     "Size": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Taille"
+          }
+        }
+      }
+    },
+    "Skip larger pictures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer les images plus grandes"
+          }
+        }
+      }
+    },
+    "Smaller than 1920 × 1080": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus petites que 1920 × 1080"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrer"
           }
         }
       }
@@ -941,12 +2201,62 @@
         }
       }
     },
+    "System Art": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images des systèmes"
+          }
+        }
+      }
+    },
+    "Systems": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systèmes"
+          }
+        }
+      }
+    },
+    "The backup takes %@. Without it, Burnish can’t put the originals back.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sauvegarde prend %@. Sans elle, Burnish ne peut pas remettre les originaux."
+          }
+        }
+      }
+    },
+    "The disk has less than 5 GB left. Free some space, then resume.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il reste moins de 5 Go sur le disque. Libérez de l’espace, puis reprenez."
+          }
+        }
+      }
+    },
     "The new language applies after a restart.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "La nouvelle langue s’applique après un redémarrage."
+          }
+        }
+      }
+    },
+    "The originals take their places again in “%@”. The results are kept in the results folder.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les originaux reprennent leur place dans « %@ ». Les résultats restent dans le dossier des résultats."
           }
         }
       }
@@ -961,6 +2271,16 @@
         }
       }
     },
+    "The result of “%@” is missing or damaged. Do it again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le résultat de « %@ » est introuvable ou endommagé. Refaites-le."
+          }
+        }
+      }
+    },
     "The result would be %lld megapixels. Choose %@.": {
       "localizations": {
         "fr": {
@@ -971,12 +2291,82 @@
         }
       }
     },
+    "The results take the place of the originals in “%@”. The originals are saved first, and you can put them back from Activity.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les résultats prennent la place des originaux dans « %@ ». Les originaux sont d’abord sauvegardés, et vous pouvez les remettre depuis Activité."
+          }
+        }
+      }
+    },
+    "The run is finished": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La passe est terminée"
+          }
+        }
+      }
+    },
+    "The runs of the Library page are listed here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les passes de la page Bibliothèque sont listées ici."
+          }
+        }
+      }
+    },
+    "The saved original of “%@” is missing or damaged, so Burnish left the library alone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’original sauvegardé de « %@ » est introuvable ou endommagé, alors Burnish n’a pas touché à la bibliothèque."
+          }
+        }
+      }
+    },
     "This picture is too large for Burnish.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Cette image est trop grande pour Burnish."
+          }
+        }
+      }
+    },
+    "Timing a few pictures…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chronométrage de quelques images…"
+          }
+        }
+      }
+    },
+    "Title Screens": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrans titres"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
           }
         }
       }
@@ -1041,6 +2431,16 @@
         }
       }
     },
+    "Worked for %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps de travail : %@"
+          }
+        }
+      }
+    },
     "Zoom In": {
       "localizations": {
         "fr": {
@@ -1081,12 +2481,62 @@
         }
       }
     },
+    "“%@” changed since the run, so Burnish left it alone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » a changé depuis la passe, alors Burnish n’y a pas touché."
+          }
+        }
+      }
+    },
+    "“%@” is gone from the library.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’est plus dans la bibliothèque."
+          }
+        }
+      }
+    },
     "“%@” is improved.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "« %@ » est améliorée."
+          }
+        }
+      }
+    },
+    "“%@” is paused.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est en pause."
+          }
+        }
+      }
+    },
+    "“%@” is too large for Burnish.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est trop grande pour Burnish."
+          }
+        }
+      }
+    },
+    "“2× if small” makes pictures under 1920 × 1080 twice as large, and cleans the others at their own size.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« 2× si petite » double la taille des images sous 1920 × 1080 et nettoie les autres à leur taille."
           }
         }
       }

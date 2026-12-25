@@ -129,12 +129,17 @@ enum Store {
         ?? URL.cachesDirectory.appending(path: "com.mathieuares.burnish/Results", directoryHint: .isDirectory)
 
     /// The library's choices and its runs.
-    static let folder = testURL?.deletingPathExtension().appendingPathExtension("library")
-        ?? URL.applicationSupportDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
+    static let folder = testFolder("library") ?? URL.applicationSupportDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
 
     /// Where runs write their results until the person chooses another folder.
-    static let libraryResults = testURL?.deletingPathExtension().appendingPathExtension("runs")
-        ?? URL.picturesDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
+    static let libraryResults = testFolder("runs") ?? URL.picturesDirectory.appending(path: "Burnish", directoryHint: .isDirectory)
+
+    /// A folder next to the test store, without what the last test run left in it.
+    private static func testFolder(_ name: String) -> URL? {
+        guard let folder = testURL?.deletingPathExtension().appendingPathExtension(name) else { return nil }
+        try? FileManager.default.removeItem(at: folder)
+        return folder
+    }
 
     /// A test run starts from the default settings and never writes the real ones.
     static let defaults: UserDefaults = {

@@ -86,6 +86,7 @@ private struct LibrarySetup: View {
                 LabeledContent("Formats", value: formats)
             }
             Section {
+                RuleTitles()
                 ForEach(MediaTypes.sorted(library.typeCounts.keys), id: \.self) { RuleRow(type: $0) }
             } header: {
                 Text(scan.isESDE ? "Media Types" : "Pictures")
@@ -152,6 +153,25 @@ private struct LibrarySetup: View {
     }
 }
 
+/// The widths of the three menus of a media type, shared with their titles.
+private enum RuleColumn {
+    static let method: CGFloat = 140, size: CGFloat = 128, limit: CGFloat = 104
+}
+
+private struct RuleTitles: View {
+    var body: some View {
+        HStack(spacing: Space.md) {
+            Spacer()
+            Text("Method").frame(width: RuleColumn.method, alignment: .trailing)
+            Text("Size").frame(width: RuleColumn.size, alignment: .trailing)
+            Text("Longest side").frame(width: RuleColumn.limit, alignment: .trailing)
+        }
+        .font(.callout)
+        .foregroundStyle(.secondary)
+        .accessibilityHidden(true)
+    }
+}
+
 /// One media type: in or out, its method, size and limit.
 private struct RuleRow: View {
     @Environment(AppModel.self) private var model
@@ -170,11 +190,11 @@ private struct RuleRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             Group {
                 Picker("Method", selection: library.binding(type, \.method)) { ForEach(ImproveMethod.allCases) { Text($0.title).tag($0) } }
-                    .frame(width: 136)
+                    .frame(width: RuleColumn.method, alignment: .trailing)
                 Picker("Size", selection: library.binding(type, \.size)) { ForEach(LibrarySize.allCases) { Text($0.title).tag($0) } }
-                    .frame(width: 128)
+                    .frame(width: RuleColumn.size, alignment: .trailing)
                 Picker("Skip larger pictures", selection: library.binding(type, \.limit)) { ForEach(LibraryLimit.allCases) { Text($0.title).tag($0) } }
-                    .frame(width: 128)
+                    .frame(width: RuleColumn.limit, alignment: .trailing)
                     .help("Pictures with a longer side than this are left as they are")
             }
             .labelsHidden()
@@ -199,10 +219,8 @@ private struct StartBar: View {
             Spacer(minLength: 0)
             if library.isMeasuring || library.isPlanning { ProgressView().controlSize(.small) }
             Button("Start") { library.start(quality: model.quality) }
-                .buttonStyle(.borderedProminent)
-                .foregroundStyle(library.canStart ? Palette.onAccent : Color.secondary)
+                .mainAction(isEnabled: library.canStart)
                 .controlSize(.large)
-                .disabled(!library.canStart)
                 .help("Improve these pictures into the results folder (⌘Return)")
         }
         .padding(.horizontal, Space.margin)
@@ -221,7 +239,7 @@ private struct StartBar: View {
         var parts: [String] = []
         if !forecast.plan.items.isEmpty {
             if let seconds = forecast.seconds, let bytes = forecast.bytes {
-                parts.append(String(localized: "\(Wording.about(seconds)), up to \(bytes.bytesText)"))
+                parts.append(String(localized: "\(Wording.about(seconds)), up to \(bytes.bytesText) on the disk"))
             } else {
                 parts.append(String(localized: "Timing a few pictures…"))
             }
@@ -243,6 +261,12 @@ enum Wording {
         let units: Set<Duration.UnitsFormatStyle.Unit> = seconds >= 86_400 ? [.days, .hours] : [.hours, .minutes]
         let time = Duration.seconds(seconds).formatted(.units(allowed: units, width: .wide, maximumUnitCount: seconds >= 36_000 && seconds < 86_400 ? 1 : 2))
         return String(localized: "About \(time)")
+    }
+
+    /// "9 of 17 pictures · about 2 days left".
+    static func left(_ seconds: Double) -> String {
+        let time = about(seconds)
+        return String(localized: "\(time.prefix(1).lowercased() + time.dropFirst()) left", comment: "Time left")
     }
 
     static func skipped(_ count: Int, _ reason: SkipReason) -> String {
@@ -270,6 +294,6 @@ extension LibrarySize {
 extension LibraryLimit {
     var title: String {
         self == .none ? String(localized: "No limit", comment: "Pictures of any size are improved")
-            : String(localized: "Up to \(rawValue.formatted(.number.grouping(.never))) px", comment: "Longest side of the pictures that are improved")
+            : "\(rawValue.formatted(.number.grouping(.never))) px"
     }
 }

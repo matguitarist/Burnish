@@ -64,6 +64,13 @@ final class LibraryRun: Identifiable {
 
     var name: String { info.root.lastPathComponent }
     var isWorking: Bool { activity != .idle }
+    /// Pictures are changing places: nothing is rejected or done again until that is over.
+    var isMoving: Bool {
+        switch activity {
+        case .placing, .puttingBack: true
+        case .idle, .running, .pausing: false
+        }
+    }
     var isFinished: Bool { counts.waiting == 0 }
     var placement: Placement { Placement(info: info) }
     /// Results that can go in the library now.
@@ -169,13 +176,13 @@ final class LibraryRun: Identifiable {
     // MARK: Reviewing
 
     func setRejected(_ index: Int, _ isRejected: Bool) {
-        guard states[index].status == .improved, !states[index].isPlaced, states[index].isRejected != isRejected else { return }
+        guard !isMoving, states[index].status == .improved, !states[index].isPlaced, states[index].isRejected != isRejected else { return }
         write { try note(index, isRejected ? .rejected : .kept) }
     }
 
     /// Does one picture again, from the original in the library.
     func redo(_ index: Int, method: ImproveMethod, size: SizeChoice) {
-        guard !states[index].isPlaced, !redoing.contains(index) else { return }
+        guard !isMoving, !states[index].isPlaced, !redoing.contains(index) else { return }
         redoing.insert(index)
         let item = RunItem(picture: items[index].picture, method: method, size: size), runner = runner(), result = result(index)
         Task {
@@ -208,20 +215,21 @@ final class LibraryRun: Identifiable {
         move(readyToPlace, event: .placed, activity: { .placing($0, of: $1) }) { try $0.place($1, $2) }
     }
 
-    func putBack(_ indices: [Int]? = nil) {
-        move(indices ?? states.indices.filter { states[$0].isPlaced && states[$0].hasBackup }, event: .putBack,
+    /// Every original, or one that then counts as rejected.
+    func putBack(_ index: Int? = nil) {
+        move(index.map { [$0] } ?? states.indices.filter { states[$0].isPlaced && states[$0].hasBackup }, event: .putBack, isAlone: index != nil,
              activity: { .puttingBack($0, of: $1) }) { try $0.putBack($1, $2) }
     }
 
-    private func move(_ indices: [Int], event: RunEntry.Event, activity show: @escaping (Int, Int) -> Activity,
+    private func move(_ indices: [Int], event: RunEntry.Event, isAlone: Bool = false, activity show: @escaping (Int, Int) -> Activity,
                       with work: @escaping @Sendable (Placement, RunItem, RunResult) throws -> Void) {
-        guard activity == .idle, !indices.isEmpty else { return }
+        guard activity == .idle, redoing.isEmpty, !indices.isEmpty else { return }
         activity = show(0, indices.count)
         message = nil
         let placement = placement
         let isPlacing = if case .placed = event { true } else { false }
         task = Task {
-            var failures: [(String, RunFailure)] = []
+            var failures: [(String, RunFailure)] = [], moved = 0
             for (done, index) in indices.enumerated() {
                 guard let result = states[index].result else { continue }
                 let item = items[index]
@@ -229,6 +237,9 @@ final class LibraryRun: Identifiable {
                     try await Self.offMain { try work(placement, item, result) }
                     PictureCache.shared.forget(placement.library(item))
                     try note(index, event)
+                    // An original asked for by itself stays when the rest is put in place again.
+                    if isAlone { try note(index, .rejected) }
+                    moved += 1
                 } catch {
                     let failure = error as? RunFailure ?? .cannotWrite
                     failures.append((item.picture.path, failure))
@@ -238,7 +249,6 @@ final class LibraryRun: Identifiable {
                 activity = show(done + 1, indices.count)
             }
             activity = .idle
-            let moved = indices.count - failures.count
             log.post(failures.isEmpty ? .info : .warning,
                      isPlacing ? "Put \(moved) pictures in place" : "Put \(moved) originals back", source: "Library",
                      detail: failures.map { "\($0.0): \($0.1.rawValue)" }.joined(separator: "\n"))

@@ -154,7 +154,7 @@ Depends: S-008
 Acceptance:
 - [self] 90,000 files are counted in under 30 s without blocking the window, and nothing is written in the folder.
 - [snap] Shows total, how many are under 1920×1080, and formats.
-Status: todo
+Status: done (90,001 files read in 3.3 s)
 
 ### S-011 Read an ES-DE library
 As the user, I add my ES-DE media folder and see its systems and media types, not a pile of files.
@@ -164,7 +164,7 @@ Acceptance:
 - [unit] `<system>/<media type>/<name>.<ext>` is recognized; videos and manuals are left out.
 - [self] I tick systems and media types; the count and the time follow.
 - [snap] Systems show the names people use ("NES", "Mega Drive"), with the folder's name as a fallback.
-Status: todo
+Status: done
 
 ### S-012 Choose what each media type gets
 As the user, I set a method, a size and a "skip pictures larger than" limit for each media type, starting from good defaults.
@@ -174,7 +174,7 @@ Acceptance:
 - [unit] Defaults: screenshots Keep Pixels; everything else Auto at the same size when already 1080p, 2× when smaller.
 - [self] Pictures over the limit are skipped and counted.
 - [self] Before starting, Burnish times three pictures and shows the total time and disk space needed.
-Status: todo
+Status: done
 
 ### S-013 Run, pause and resume
 As the user, I start a run, pause it, quit, and pick it up later where it stopped.
@@ -186,7 +186,7 @@ Acceptance:
 - [live] 1,000 pictures on the M4: memory stays under 2 GB and the last 100 are no more than 20% slower than the first.
 - [self] The Mac doesn't sleep during a run; a notification says when it ends.
 - [self] Under 5 GB of free disk, the run pauses and says so.
-Status: todo
+Status: built (1,000 pictures: the last 100 took 3% longer than the first, 68 MB at most; the notification at the end needs a look by hand)
 
 ### S-014 Review a run
 As the user, I flip through the results with before and after, and reject the bad ones.
@@ -195,7 +195,7 @@ Depends: S-013, S-003
 Acceptance:
 - [self] Arrow keys move, X rejects, R redoes with another method; the results that changed most come first.
 - [snap] Counts of kept, rejected and failed are always visible.
-Status: todo
+Status: built (the arrow, X and R keys need a try by hand)
 
 ### S-015 Put results in place
 As the user, I put the kept results in my library in one step, with the originals saved in a backup folder.
@@ -206,7 +206,7 @@ Acceptance:
 - [self] File names, extensions and dates stay the same.
 - [manual] ES-DE shows the new pictures (tried on one system).
 - [self] A confirmation names the counts: "Put 412 Pictures in Place?".
-Status: todo
+Status: built (still to see: the new pictures in ES-DE)
 
 ### S-016 Put the originals back
 As the user, I undo a run that was put in place, whole or for chosen pictures.
@@ -215,7 +215,7 @@ Depends: S-015
 Acceptance:
 - [self] The files come back identical (checksum); works after a restart.
 - [self] Deleting a backup asks first and shows its size.
-Status: todo
+Status: built (the question before deleting a backup needs a look by hand)
 
 ### S-017 See what happened
 As the user, I open Activity and read each run's counts, times and failures, and the log.
@@ -224,7 +224,7 @@ Depends: S-013
 Acceptance:
 - [snap] Runs newest first, each with done, skipped and failed; the log is LogKit's viewer.
 - [self] A failed picture can be retried from its row.
-Status: todo
+Status: done
 
 ### S-018 Only new pictures
 As the user, I run the same library again and only new or changed pictures are done.
@@ -233,7 +233,7 @@ Depends: S-015
 Acceptance:
 - [self] A second run on an unchanged library does nothing and says so.
 - [unit] A replaced original is found by its content, not only its date.
-Status: todo
+Status: done
 
 ## M3 Restore (0.3.0)
 
