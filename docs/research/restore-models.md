@@ -1,6 +1,8 @@
 # Choosing the Restore model (S-019)
 
-Measured on 2026-12-24, M4 with 16 GB, macOS 27.3. The owner's blind picks are still to come: this page has time, memory and numbers, not the choice.
+Measured on 2026-12-24, M4 with 16 GB, macOS 27.3. The owner's blind picks came on 2026-12-25.
+
+**Choice: Kandinsky ImageSR 2.0, 4B.** It won 15 of the 20 pictures, and it runs from Swift with the same results.
 
 ## The candidates
 
@@ -44,6 +46,40 @@ Four old photos in the public domain, five photos from the Kodak set (shrunk by 
 
 The owner sees each picture before, then the results of the three models and of Clean, without names and in a new order each time, and picks the best or none.
 
-## Still to do
-- [ ] The owner's picks.
-- [ ] The winner in Swift with MLX, matching these results.
+## The owner's picks
+
+| Kandinsky 4B | Kandinsky Flash | SeedVR2 3B | Clean | None |
+| --- | --- | --- | --- | --- |
+| **15** | 3 | 2 | 0 | 0 |
+
+- 4B: the four old photos, three of the five damaged photos, five of the seven fanart, three of the four box fronts.
+- Flash: the child's face, the family fanart and the monsters fanart. SeedVR2: the rafting photo and the castle box.
+- Only the best was picked for each picture, so this doesn't say how close the second was.
+
+## In Swift [V]
+
+`Restore/` runs the 4B with mlx-swift 0.33.1 (MLX 0.32.5, the version of the trial). Same 20 pictures, 1024 px squares, 8-bit weights, compared with mflux's results:
+
+| | Swift | mflux |
+| --- | --- | --- |
+| Closeness between the two | 46.7 dB on average, 40.1 dB at worst | |
+| Color difference between the two | 0.01% at worst | |
+| 768 × 512 | 25 s | 24 s |
+| 2048 × 1152 | 152 s | 144 s |
+| Memory | 6.4 GB | 6.5 GB |
+
+Memory is what MLX held. The whole Swift program peaked at 7.7 GB on 05-face-woman (`time -l`), so the 8 GB goal has little room left.
+
+The difference is rounding: mflux with noise of about 0.1% on the latent, less than its own 16-bit rounding, moves 43.5 dB from itself on 05-face-woman; Swift is at 44.0 dB on the same picture.
+
+## Faster: squares cut to fit [V]
+
+mflux refuses any square but 1024 px. Without that check, the 4B works at other sizes:
+
+| Result | 1024 px squares | Cut to fit |
+| --- | --- | --- |
+| 512 × 768 | 25 s | 13 s (one square of 768) |
+| 736 × 832 | 24 s | 18 s (one of 896) |
+| 2048 × 1152 | 144 s, six squares | 65 s, two of 1152 |
+
+Memory goes from 6.5 to 6.9 GB at most. Four pictures looked at closely: other fine detail (29 to 35 dB between the two), no loss seen, no seam. Rectangles instead of squares would cut more: that and a check on all 20 pictures belong to S-020, whose goal is 60 s.

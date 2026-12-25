@@ -243,14 +243,14 @@ Acceptance:
 - [live] 20 pictures (faces, fanart, box art, old photos) through both, with time and memory, in docs/research/restore-models.md.
 - [manual] The owner picks from unlabeled pairs.
 - [live] The winner runs from Swift (MLX) with results matching its reference, in 512 to 1024 px tiles, under 8 GB of memory.
-Status: in_progress (all three measured, see docs/research/restore-models.md; waiting for the owner's blind picks, then the Swift version)
+Status: done (Kandinsky ImageSR 2.0 4B, picked by the owner on 15 of 20 pictures on 2026-12-25; in Swift in Restore/, see docs/research/restore-models.md)
 
 ### S-020 Restore a damaged picture
 As the user, I choose Restore and lost detail comes back in hair, skin and texture.
 Screens: pictures-restore
 Depends: S-019, S-024
 Acceptance:
-- [live] A 2048×1152 result takes under 60 s on the M4, under 8 GB, with no visible tile seam.
+- [live] A 2048×1152 result takes under 60 s on the M4, under 8 GB, with no visible tile seam (65 s measured with two squares of 1152 px, 144 s with squares of 1024).
 - [unit] Overall color stays within 2% of the original's average, per channel.
 - [snap] The result is marked "Restored: some detail is redrawn".
 - [self] Real-time progress, Escape cancels; Clean stays usable while the model isn't on disk.
