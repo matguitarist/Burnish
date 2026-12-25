@@ -321,7 +321,7 @@ Depends: S-015
 Acceptance:
 - [manual] The owner picks the icon.
 - [live] Notarized, updates itself through Sparkle; the About window lists each model's license.
-Status: todo
+Status: in_progress (icon picked by the owner on 2026-12-24 and in the app; the rest is to do)
 
 ## M5 Video (0.5.0)
 
