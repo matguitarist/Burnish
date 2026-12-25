@@ -1,0 +1,34 @@
+import Foundation
+
+/// Improves a picture's pixels with a method, at a size.
+public struct Improver: Sendable {
+    /// The Clean model; not needed for Keep Pixels.
+    private let network: (any TileNetwork)?
+
+    public init(network: (any TileNetwork)?) { self.network = network }
+
+    /// Off the main thread. `progress` goes from 0 to 1; a cancelled task stops within one square.
+    @concurrent
+    public func improve(_ source: Bitmap, method: ImproveMethod, size: SizeChoice,
+                        progress: @escaping @Sendable (Double) -> Void = { _ in }) async throws -> Bitmap {
+        guard size.fits(width: source.width, height: source.height) else { throw PictureError.tooLarge }
+        if method == .keepPixels { return PixelScaler.enlarge(source, by: size.rawValue) }
+        guard let network else { throw PictureError.modelUnavailable }
+        let runner = TileRunner(network: network, size: size)
+        let isTransparent = source.isTransparent
+        // Alpha is enlarged on its own, except at the same size, where it doesn't change.
+        let passes = isTransparent && size != .same ? 2 : 1
+        let total = TileRunner.count(width: source.width, height: source.height) * passes
+        var done = 0
+        let tileDone = { done += 1; progress(Double(done) / Double(total)) }
+        var result = try runner.run(isTransparent ? Transparency.spreadColor(source) : source, tileDone: tileDone)
+        guard isTransparent else { return result }
+        if size == .same {
+            Transparency.setAlpha(of: &result, from: source)
+        } else {
+            let alpha = try runner.run(Transparency.alphaAsGray(source), skipsFlat: true, tileDone: tileDone)
+            Transparency.setAlpha(of: &result, fromGray: alpha, source: source, factor: size.rawValue)
+        }
+        return result
+    }
+}

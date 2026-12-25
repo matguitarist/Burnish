@@ -84,7 +84,9 @@ if [[ -d "$model" ]]; then
   compiled="$scratch/models/Clean.mlmodelc"
   if [[ ! -d "$compiled" || -n "$(find "$model" -newer "$compiled" | head -1)" ]]; then
     rm -rf "$compiled"; mkdir -p "$scratch/models"
-    xcrun coremlcompiler compile "$model" "$scratch/models" >"$work/model.log" 2>&1 || { cat "$work/model.log"; exit 1; }
+    # Copied first: the compiler fails when the package and its output are on two disks.
+    rm -rf "$scratch/models/Clean.mlpackage"; cp -R "$model" "$scratch/models/"
+    xcrun coremlcompiler compile "$scratch/models/Clean.mlpackage" "$scratch/models" >"$work/model.log" 2>&1 || { cat "$work/model.log"; exit 1; }
     touch "$compiled"
   fi
   cp -R "$compiled" "$app/Contents/Resources/"

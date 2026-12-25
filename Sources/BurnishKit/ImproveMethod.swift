@@ -1,7 +1,7 @@
 import Foundation
 
 /// How a picture is improved.
-public enum Method: String, CaseIterable, Codable, Sendable, Identifiable {
+public enum ImproveMethod: String, CaseIterable, Codable, Sendable, Identifiable {
     /// Burnish picks from the picture's kind.
     case auto
     /// Enlarges by a whole number; every pixel stays a sharp square.
