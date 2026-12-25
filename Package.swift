@@ -11,12 +11,14 @@ let package = Package(
         .package(url: "https://github.com/matguitarist/LogKit", from: "0.8.0"),
         // Thumbnails decoded off the main thread, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/PictureKit", from: "0.5.0"),
+        // Checked file copies and JSON files, shared by my Mac apps.
+        .package(url: "https://github.com/matguitarist/FileKit", from: "0.5.0"),
         // The self-test's and snapshots' plumbing, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/AppTestKit", from: "0.4.0"),
     ],
     targets: [
         // Reading, improving and writing pictures, with no SwiftUI, so tests run without the app.
-        .target(name: "BurnishKit"),
+        .target(name: "BurnishKit", dependencies: [.product(name: "FileKit", package: "FileKit")]),
         .executableTarget(
             name: "Burnish",
             dependencies: ["BurnishKit",
