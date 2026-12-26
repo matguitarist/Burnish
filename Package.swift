@@ -10,7 +10,7 @@ let package = Package(
         // The Activity page's viewer, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/LogKit", from: "0.8.0"),
         // Thumbnails decoded off the main thread, shared by my Mac apps.
-        .package(url: "https://github.com/matguitarist/PictureKit", from: "0.5.0"),
+        .package(url: "https://github.com/matguitarist/PictureKit", from: "0.5.2"),
         // Checked file copies and JSON files, shared by my Mac apps.
         .package(url: "https://github.com/matguitarist/FileKit", from: "0.5.0"),
         // Checked downloads that resume, for the Restore model. Shared by my Mac apps.
